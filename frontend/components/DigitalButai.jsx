@@ -17,6 +17,7 @@ import {
   Eye
 } from 'lucide-react';
 import LanguageSelector from './LanguageSelector';
+import { FuriganaText } from '../utils/japaneseText';
 
 const SLIDE_DURATION_MS = 520;
 
@@ -382,8 +383,12 @@ const DigitalButai = forwardRef(function DigitalButai(
               />
               {showSubtitles && (
                 <div className="absolute bottom-3 left-3 right-3 p-3.5 bg-black/85 border border-amber-900/60 rounded-xl shadow-2xl">
-                  <p className="text-sm md:text-base font-serif text-amber-100 text-center leading-relaxed">
-                    {getPanelDialogueText(underneathPanel)}
+                  <p className="text-sm md:text-base font-serif text-amber-100 text-center leading-loose">
+                    {currentLanguage === 'ja' ? (
+                      <FuriganaText text={getPanelDialogueText(underneathPanel)} />
+                    ) : (
+                      getPanelDialogueText(underneathPanel)
+                    )}
                   </p>
                 </div>
               )}
@@ -402,8 +407,12 @@ const DigitalButai = forwardRef(function DigitalButai(
               {/* Subtitles Overlay */}
               {showSubtitles && (
                 <div className="absolute bottom-3 left-3 right-3 p-3.5 bg-black/85 border border-amber-900/60 rounded-xl shadow-2xl">
-                  <p className="text-sm md:text-base font-serif text-amber-100 text-center leading-relaxed">
-                    {getPanelDialogueText(topCardPanel)}
+                  <p className="text-sm md:text-base font-serif text-amber-100 text-center leading-loose">
+                    {currentLanguage === 'ja' ? (
+                      <FuriganaText text={getPanelDialogueText(topCardPanel)} />
+                    ) : (
+                      getPanelDialogueText(topCardPanel)
+                    )}
                   </p>
                 </div>
               )}

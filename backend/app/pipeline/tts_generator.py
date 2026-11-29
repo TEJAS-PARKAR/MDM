@@ -1,5 +1,6 @@
 import asyncio
 import os
+import re
 import shutil
 import math
 import struct
@@ -7,6 +8,16 @@ import wave
 from pathlib import Path
 from typing import Dict, Optional
 from app.core.config import settings
+
+# Matches kanji followed by hiragana furigana in parentheses, e.g. 猿(さる) or 猿（さる）
+_FURIGANA_RE = re.compile(r'([一-龯々ヶヵ]+)[(（]([ぁ-んー]+)[)）]')
+
+
+def _clean_text_for_tts(text: str, lang: str) -> str:
+    """Strips inline furigana annotations for Japanese so TTS reads the natural reading once."""
+    if lang == "ja" and text:
+        return _FURIGANA_RE.sub(r'\2', text)
+    return text
 
 class TTSGenerator:
     """
@@ -49,10 +60,11 @@ class TTSGenerator:
         voice = self.voices.get(lang, self.voices["en"])
 
         # 1. Attempt edge-tts neural generation
+        tts_text = _clean_text_for_tts(text, lang)
         try:
             import edge_tts
             communicate = edge_tts.Communicate(
-                text=text,
+                text=tts_text,
                 voice=voice,
                 rate=voice_rate,
                 pitch=voice_pitch

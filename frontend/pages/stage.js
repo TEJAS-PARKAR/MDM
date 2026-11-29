@@ -12,6 +12,7 @@ import {
 import DigitalButai from '../components/DigitalButai';
 import NarratorPanel from '../components/NarratorPanel';
 import { openFeedbackModal } from '../components/FeedbackWidget';
+import { FuriganaText } from '../utils/japaneseText';
 
 export default function StagePage() {
   const router = useRouter();
@@ -188,7 +189,11 @@ export default function StagePage() {
                 )}
               </div>
               <p className="text-[11px] text-amber-400/75 font-serif truncate">
-                {story?.title_translations?.[currentLanguage] || story?.title_translations?.hi || ''}
+                {currentLanguage === 'ja' ? (
+                  <FuriganaText text={story?.title_translations?.ja || ''} />
+                ) : (
+                  story?.title_translations?.[currentLanguage] || story?.title_translations?.hi || ''
+                )}
               </p>
             </div>
           </div>
@@ -298,8 +303,14 @@ export default function StagePage() {
                   <span className="text-xs font-bold text-amber-200 uppercase tracking-wider">
                     Core Folkloric Moral (教訓):
                   </span>
-                  <p className="text-xs text-amber-200/90 font-serif italic leading-relaxed">
-                    &ldquo;{story?.moral?.[currentLanguage] || story?.moral?.en || ''}&rdquo;
+                  <p className="text-xs text-amber-200/90 font-serif italic leading-loose">
+                    &ldquo;
+                    {currentLanguage === 'ja' ? (
+                      <FuriganaText text={story?.moral?.ja || story?.moral?.en || ''} />
+                    ) : (
+                      story?.moral?.[currentLanguage] || story?.moral?.en || ''
+                    )}
+                    &rdquo;
                   </p>
                 </div>
               </div>

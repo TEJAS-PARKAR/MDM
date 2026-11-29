@@ -3,6 +3,7 @@ import {
   BookOpen, Volume2, Info, Compass,
   MessageSquare, X
 } from 'lucide-react';
+import { FuriganaText } from '../utils/japaneseText';
 
 export default function NarratorPanel({
   story,
@@ -177,8 +178,8 @@ export default function NarratorPanel({
                   </span>
                 )}
               </div>
-              <p className="text-xs font-serif text-amber-100/90 leading-relaxed">
-                {panel.dialogue.ja}
+              <p className="text-xs font-serif text-amber-100/90 leading-loose">
+                <FuriganaText text={panel.dialogue.ja} />
               </p>
             </div>
           </div>

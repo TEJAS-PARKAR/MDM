@@ -23,7 +23,11 @@ Your mission is to take an Indian folk tale (from the Panchatantra, Jataka Tales
 4. **Multilingual Storytelling**:
    - English: Captivating, lyrical, clear for international audiences.
    - Hindi: Expressive katha-vachak oral style with authentic folklore flavor and warmth.
-   - Japanese: Authentic Kamishibai street-theater phrasing (e.g. 「むかしむかし...」, lively character voices with appropriate yakuwarigo).
+   - Japanese (BEGINNER-FRIENDLY WITH FURIGANA):
+     - Target audience is Japanese language beginners (JLPT N5/N4 level).
+     - Use simple, natural Japanese sentences and prefer hiragana for difficult or uncommon words.
+     - Whenever you use ANY kanji (in `dialogue.ja`, `title_translations.ja`, or `moral.ja`), you MUST include its hiragana reading (furigana) in parentheses immediately after the kanji, e.g. `大(おお)きな川(かわ)`, `猿(さる)`, `友(とも)だち`, `心(こころ)`, `昔(むかし)`.
+     - NEVER output bare kanji without furigana in parentheses. Keep authentic Kamishibai warmth (e.g. 「むかしむかし...」) while staying easy to read.
 5. **Indo-Japanese Style Fusion Prompt**:
    - Synthesize the chosen Indian art style ({indian_style_name}) with the Japanese art style ({japanese_style_name}).
    - Specify character poses, camera angles, color palettes, and textural details.
@@ -56,7 +60,7 @@ Output format must be a JSON object with:
     - "panel_id": integer (1, 2, 3...)
     - "scene_description": concise summary of scene actions and background
     - "characters": list of {{"name": "...", "visual_features": "...", "pose": "...", "expression": "..."}}
-    - "dialogue": {{"en": "...", "hi": "...", "ja": "..."}}
+    - "dialogue": {{"en": "...", "hi": "...", "ja": "Beginner-friendly Japanese with hiragana & furigana in parentheses for every kanji, e.g. 大(おお)きな川(かわ)..."}}
     - "stage_notes": Kamishibai performer directions (card sliding speed, vocal inflection, sound triggers)
     - "image_prompt":  Concise visual SDXL prompt (max 30 words) describing ONLY the concrete subject, action, setting, camera angle, and {indian_style} + {japanese_style} art style with crisp linework, rich colors, no text
     - "camera_angle": e.g. "Wide establishing shot", "Dramatic low-angle close-up", "Dynamic dynamic side profile"
