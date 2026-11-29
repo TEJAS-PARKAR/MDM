@@ -1,4 +1,6 @@
 /** @type {import('next').NextConfig} */
+const BACKEND_URL = (process.env.BACKEND_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '');
+
 const nextConfig = {
   reactStrictMode: true,
   images: {
@@ -8,15 +10,15 @@ const nextConfig = {
     return [
       {
         source: '/api/:path*',
-        destination: 'http://127.0.0.1:8000/api/:path*',
+        destination: `${BACKEND_URL}/api/:path*`,
       },
       {
         source: '/panels/:path*',
-        destination: 'http://127.0.0.1:8000/panels/:path*',
+        destination: `${BACKEND_URL}/panels/:path*`,
       },
       {
         source: '/audio/:path*',
-        destination: 'http://127.0.0.1:8000/audio/:path*',
+        destination: `${BACKEND_URL}/audio/:path*`,
       },
     ];
   },

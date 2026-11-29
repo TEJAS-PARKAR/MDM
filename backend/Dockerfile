@@ -1,4 +1,4 @@
-# Multi-stage Dockerfile for AI Kamishibai Backend
+# Dockerfile for AI Kamishibai Backend (Render-ready)
 FROM python:3.11-slim
 
 ENV PYTHONUNBUFFERED=1 \
@@ -7,13 +7,11 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
-# Install system audio and vision dependencies
+# Install system audio and CJK font dependencies (for Japanese Hanko stamps on panels)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     ffmpeg \
-    libsm6 \
-    libxext6 \
-    git \
+    fonts-noto-cjk \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
@@ -27,4 +25,4 @@ COPY static/ ./static/
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}
