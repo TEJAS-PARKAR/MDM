@@ -12,6 +12,8 @@ import {
   MessageSquareHeart
 } from 'lucide-react';
 import StoryForm from '../components/StoryForm';
+import StoryUploader from '../components/StoryUploader';
+import MyStories from '../components/MyStories';
 import { openFeedbackModal } from '../components/FeedbackWidget';
 
 export default function Home() {
@@ -19,9 +21,12 @@ export default function Home() {
 
   const handleSelectPreset = (preset) => {
     const presetId = typeof preset === 'string' ? preset : preset?.id;
+    // Support user stories with story_id field
+    const storyId = presetId || preset?.story_id || 'monkey-and-crocodile';
+    const isUserStory = preset?.is_user_story;
     router.push({
       pathname: '/stage',
-      query: { story_id: presetId || 'monkey-and-crocodile' }
+      query: { story_id: storyId, custom: isUserStory ? 'true' : undefined }
     });
   };
 
@@ -135,10 +140,20 @@ export default function Home() {
 
         {/* STORY STUDIO / FORM */}
         <div className="pt-4">
+          <StoryUploader onStoryReady={handleStoryGenerated} />
+        </div>
+
+        {/* CURATED CLASSICS */}
+        <div className="pt-4">
           <StoryForm
             onSelectPreset={handleSelectPreset}
             onStoryGenerated={handleStoryGenerated}
           />
+        </div>
+
+        {/* MY STORIES GALLERY */}
+        <div className="pt-6">
+          <MyStories onSelectStory={handleSelectPreset} />
         </div>
 
         {/* TRADITIONS & STYLES SPOTLIGHT */}

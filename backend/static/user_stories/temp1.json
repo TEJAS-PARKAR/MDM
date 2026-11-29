@@ -1,0 +1,146 @@
+{
+  "story_id": "temp1",
+  "title": "Temp1",
+  "title_translations": {
+    "en": "Temp1",
+    "hi": "Temp1 (भारतीय लोककथा)",
+    "ja": "Temp1 (インド昔話)"
+  },
+  "source_tradition": "Panchatantra",
+  "indian_style": "madhubani",
+  "japanese_style": "ukiyoe",
+  "fusion_style_summary": "Artistic synthesis of Madhubani (Mithila Art) with Ukiyo-e (Woodblock Prints).",
+  "moral": {
+    "en": "True wisdom, courage, and presence of mind conquer every treachery.",
+    "hi": "सच्चा विवेक, साहस और बुद्धि प्रत्येक संकट पर विजय दिलाते हैं।",
+    "ja": "真の知恵と冷静さこそが、あらゆる試練を乗り越える光となる。"
+  },
+  "panels": [
+    {
+      "panel_id": 1,
+      "scene_description": "Act 1: Ki (起) - The World & Introduction: Once upon a time in a humble riverside hamlet, a poor widow struggled to feed her three daughters.",
+      "characters": [
+        {
+          "name": "Protagonist",
+          "visual_features": "Stylized in Madhubani (Mithila Art) and Ukiyo-e (Woodblock Prints)",
+          "pose": "Peaceful, serene introduction stance in their natural habitat",
+          "expression": "Content, curious, and welcoming"
+        }
+      ],
+      "dialogue": {
+        "en": "Once upon a time in a humble riverside hamlet, a poor widow struggled to feed her three daughters.",
+        "hi": "एक बार की बात है, नदी किनारे एक साधारण बस्ती में, एक गरीब विधवा अपनी तीन बेटियों का पेट भरने के लिए संघर्ष कर रही थी।",
+        "ja": "昔々、川沿いの貧しい村で、貧しい未亡人が 3 人の娘を養うのに苦労していました。"
+      },
+      "stage_notes": "[Sound: Hyoshigi clappers - Chon-chon! Slowly slide Card 1 into the Butai frame. Voice: Joyous, gentle cadence.]",
+      "image_prompt": "Masterpiece Japanese Kamishibai card illustration. Scene from Temp1, Act 1: Ki (起) - The World & Introduction: Once upon a time in a humble riverside hamlet, a poor widow struggled to feed her three daughters.. Character posture: Peaceful, serene introduction stance in their natural habitat, emotion: Content, curious, and welcoming. Visual Style: Authentic fusion of Madhubani folk art, Mithila painting style, intricate fine double black outlines, vibrant natural plant dye colors, geometric floral borders, stylized folk figures, mineral pigments on handmade paper texture AND Edo period Ukiyo-e woodblock print, Hokusai and Hiroshige aesthetic, delicate washi paper grain, subtle bokashi gradation shading, relief woodcut outlines, traditional Japanese pigment color palette. Composition: Wide panoramic establishing shot with ornamental floral borders, dramatic storytelling lighting, museum quality washi paper texture.",
+      "camera_angle": "Wide panoramic establishing shot with ornamental floral borders",
+      "cultural_notes": "Lesson from Panchatantra: Harmonizing cultural storytelling traditions through wisdom."
+    },
+    {
+      "panel_id": 2,
+      "scene_description": "Act 2: Shō (承) - The Inciting Incident & Journey: Seeing their hardship, a majestic wild goose with feathers of pure shimmering gold flew down to their courtyard. The goose spoke in a human voice, explaining that he had been their ancestor in a past life and had returne",
+      "characters": [
+        {
+          "name": "Protagonist",
+          "visual_features": "Stylized in Madhubani (Mithila Art) and Ukiyo-e (Woodblock Prints)",
+          "pose": "Engaged in active motion, discovering something wondrous or strange",
+          "expression": "Intrigued, marveling, beginning of change"
+        }
+      ],
+      "dialogue": {
+        "en": "Seeing their hardship, a majestic wild goose with feathers of pure shimmering gold flew down to their courtyard. The goose spoke in a human voice, explaining that he had been their ancestor in a past life and had returned to relieve their poverty.",
+        "hi": "उनकी कठिनाई देखकर, शुद्ध चमचमाते सोने के पंखों वाला एक राजसी जंगली हंस उनके आंगन में उड़ गया। हंस ने मानवीय आवाज़ में बात करते हुए बताया कि वह पिछले जन्म में उनका पूर्वज था और उनकी गरीबी दूर करने के लिए वापस आया था।",
+        "ja": "彼らの苦難を見て、純粋に輝く金の羽を持つ雄大な雁が中庭に舞い降りました。ガチョウは人間の声で、自分は前世で彼らの先祖であり、彼らの貧困を救うために戻ってきたのだと説明しました。"
+      },
+      "stage_notes": "[Keep card steady. Performer speaks in warm conversational tones, gesturing outward to audience.]",
+      "image_prompt": "Masterpiece Japanese Kamishibai card illustration. Scene from Temp1, Act 2: Shō (承) - The Inciting Incident & Journey: Seeing their hardship, a majestic wild goose with feathers of pure shimmering gold flew down to their courtyard. The goose spoke in a human voice, explaining that he had been their ancestor in a past . Character posture: Engaged in active motion, discovering something wondrous or strange, emotion: Intrigued, marveling, beginning of change. Visual Style: Authentic fusion of Madhubani folk art, Mithila painting style, intricate fine double black outlines, vibrant natural plant dye colors, geometric floral borders, stylized folk figures, mineral pigments on handmade paper texture AND Edo period Ukiyo-e woodblock print, Hokusai and Hiroshige aesthetic, delicate washi paper grain, subtle bokashi gradation shading, relief woodcut outlines, traditional Japanese pigment color palette. Composition: Medium two-shot capturing the unexpected encounter and new surroundings, dramatic storytelling lighting, museum quality washi paper texture.",
+      "camera_angle": "Medium two-shot capturing the unexpected encounter and new surroundings",
+      "cultural_notes": "Lesson from Panchatantra: Harmonizing cultural storytelling traditions through wisdom."
+    },
+    {
+      "panel_id": 3,
+      "scene_description": "Act 3: Shō-Ten (承-転) - Rising Tension & The Dilemma: He promised to shed one golden feather every month so they would never go hungry again. True to his word, the family prospered, selling the radiant feathers to buy fine rice, silk clothes, and a sturdy stone house.",
+      "characters": [
+        {
+          "name": "Protagonist",
+          "visual_features": "Stylized in Madhubani (Mithila Art) and Ukiyo-e (Woodblock Prints)",
+          "pose": "Facing a sudden dilemma or rising temptation amidst the gathering crowd",
+          "expression": "Uneasy, tempted, conflicted"
+        }
+      ],
+      "dialogue": {
+        "en": "He promised to shed one golden feather every month so they would never go hungry again. True to his word, the family prospered, selling the radiant feathers to buy fine rice, silk clothes, and a sturdy stone house.",
+        "hi": "उन्होंने हर महीने एक सुनहरा पंख गिराने का वादा किया ताकि वे फिर कभी भूखे न रहें। उनके वचन के अनुसार, परिवार समृद्ध हुआ, उन्होंने चमकीले पंख बेचकर बढ़िया चावल, रेशमी कपड़े और एक मजबूत पत्थर का घर खरीदा।",
+        "ja": "彼は、彼らが二度と飢えないように、毎月1枚の黄金の羽を落とすと約束しました。彼の言葉通り、家族は繁栄し、輝く羽を売って上質な米、絹の衣服、頑丈な石造りの家を購入しました。"
+      },
+      "stage_notes": "[Sound: Low sinister taiko drum roll - Dronnn... Narrator drops voice to a raspy, theatrical whisper.]",
+      "image_prompt": "Masterpiece Japanese Kamishibai card illustration. Scene from Temp1, Act 3: Shō-Ten (承-転) - Rising Tension & The Dilemma: He promised to shed one golden feather every month so they would never go hungry again. True to his word, the family prospered, selling the radiant feathers to buy fine rice, silk clothes, and a sturd. Character posture: Facing a sudden dilemma or rising temptation amidst the gathering crowd, emotion: Uneasy, tempted, conflicted. Visual Style: Authentic fusion of Madhubani folk art, Mithila painting style, intricate fine double black outlines, vibrant natural plant dye colors, geometric floral borders, stylized folk figures, mineral pigments on handmade paper texture AND Edo period Ukiyo-e woodblock print, Hokusai and Hiroshige aesthetic, delicate washi paper grain, subtle bokashi gradation shading, relief woodcut outlines, traditional Japanese pigment color palette. Composition: Dynamic side-angle with contrasting light and deep shadows, dramatic storytelling lighting, museum quality washi paper texture.",
+      "camera_angle": "Dynamic side-angle with contrasting light and deep shadows",
+      "cultural_notes": "Lesson from Panchatantra: Harmonizing cultural storytelling traditions through wisdom."
+    },
+    {
+      "panel_id": 4,
+      "scene_description": "Act 4: Ten (転) - The Climax & Peril Revealed: But dark greed soon took root in the mother's heart.",
+      "characters": [
+        {
+          "name": "Protagonist",
+          "visual_features": "Stylized in Madhubani (Mithila Art) and Ukiyo-e (Woodblock Prints)",
+          "pose": "In mid-action at the peak of danger, truth suddenly laid bare",
+          "expression": "Intense shock, panic, then sudden lightning-fast wit"
+        }
+      ],
+      "dialogue": {
+        "en": "But dark greed soon took root in the mother's heart.",
+        "hi": "लेकिन जल्द ही माँ के दिल में काला लालच घर कर गया।",
+        "ja": "しかし、すぐに暗い欲望が母親の心に根を下ろしました。"
+      },
+      "stage_notes": "[Perform Nukikata: abruptly pull card halfway! Hold frozen for 2 seconds. Sound: Sudden Hyoshigi CLACK! Voice: Urgent gasp.]",
+      "image_prompt": "Masterpiece Japanese Kamishibai card illustration. Scene from Temp1, Act 4: Ten (転) - The Climax & Peril Revealed: But dark greed soon took root in the mother's heart.. Character posture: In mid-action at the peak of danger, truth suddenly laid bare, emotion: Intense shock, panic, then sudden lightning-fast wit. Visual Style: Authentic fusion of Madhubani folk art, Mithila painting style, intricate fine double black outlines, vibrant natural plant dye colors, geometric floral borders, stylized folk figures, mineral pigments on handmade paper texture AND Edo period Ukiyo-e woodblock print, Hokusai and Hiroshige aesthetic, delicate washi paper grain, subtle bokashi gradation shading, relief woodcut outlines, traditional Japanese pigment color palette. Composition: Dramatic low-angle close-up emphasizing peril and shock, dramatic storytelling lighting, museum quality washi paper texture.",
+      "camera_angle": "Dramatic low-angle close-up emphasizing peril and shock",
+      "cultural_notes": "Lesson from Panchatantra: Harmonizing cultural storytelling traditions through wisdom."
+    },
+    {
+      "panel_id": 5,
+      "scene_description": "Act 5: Ketsu (結) - The Great Escape & Outsmarting: Fearing the golden goose might one day fly away forever, she laid a trap and seized the creature, ruthlessly plucking every feather from its wings in a single frenzy. To her horror, the moments the feathers left the bird",
+      "characters": [
+        {
+          "name": "Protagonist",
+          "visual_features": "Stylized in Madhubani (Mithila Art) and Ukiyo-e (Woodblock Prints)",
+          "pose": "Leaping or standing victorious, having outwitted the danger",
+          "expression": "Triumphant, mocking, relieved"
+        }
+      ],
+      "dialogue": {
+        "en": "Fearing the golden goose might one day fly away forever, she laid a trap and seized the creature, ruthlessly plucking every feather from its wings in a single frenzy. To her horror, the moments the feathers left the bird's body, the gold turned into coarse, brittle white chicken feathers.",
+        "hi": "इस डर से कि कहीं सुनहरी हंस एक दिन हमेशा के लिए उड़ न जाए, उसने जाल बिछाया और जीव को पकड़ लिया, और एक ही उन्माद में निर्दयतापूर्वक उसके पंखों से प्रत्येक पंख को नोच लिया। वह भयभीत हो गई, जैसे ही पंख पक्षी के शरीर से छूटे, सोना मोटे, भंगुर सफेद मुर्गे के पंखों में बदल गया।",
+        "ja": "金のガチョウがいつか永遠に飛び去ってしまうのではないかと恐れた彼女は、罠を仕掛けて金のガチョウを捕らえ、容赦なく一度の狂乱で翼からすべての羽をむしり取りました。恐ろしいことに、羽が鳥の体から離れる瞬間、金色は粗くてもろい白い鶏の羽に変わってしまったのです。"
+      },
+      "stage_notes": "[Sound: Fast card slide with swoosh sound! Performer's voice resonates with triumphant energy.]",
+      "image_prompt": "Masterpiece Japanese Kamishibai card illustration. Scene from Temp1, Act 5: Ketsu (結) - The Great Escape & Outsmarting: Fearing the golden goose might one day fly away forever, she laid a trap and seized the creature, ruthlessly plucking every feather from its wings in a single frenzy. To her horror, the moments the fe. Character posture: Leaping or standing victorious, having outwitted the danger, emotion: Triumphant, mocking, relieved. Visual Style: Authentic fusion of Madhubani folk art, Mithila painting style, intricate fine double black outlines, vibrant natural plant dye colors, geometric floral borders, stylized folk figures, mineral pigments on handmade paper texture AND Edo period Ukiyo-e woodblock print, Hokusai and Hiroshige aesthetic, delicate washi paper grain, subtle bokashi gradation shading, relief woodcut outlines, traditional Japanese pigment color palette. Composition: Steep dynamic perspective showing swift escape and baffled adversaries, dramatic storytelling lighting, museum quality washi paper texture.",
+      "camera_angle": "Steep dynamic perspective showing swift escape and baffled adversaries",
+      "cultural_notes": "Lesson from Panchatantra: Harmonizing cultural storytelling traditions through wisdom."
+    },
+    {
+      "panel_id": 6,
+      "scene_description": "Act 6: Ketsu-Owari (結-終) - The Moral & Philosophical Reflection: Pained and heartbroken by their betrayal, the goose waited for its plain white wings to grow back, then flew away into the high mountains, never to return. The weeping family realized too late that unrestrained greed des",
+      "characters": [
+        {
+          "name": "Protagonist",
+          "visual_features": "Stylized in Madhubani (Mithila Art) and Ukiyo-e (Woodblock Prints)",
+          "pose": "Tranquil, meditative silhouette overlooking the serene landscape",
+          "expression": "Enlightened, peaceful, contemplative"
+        }
+      ],
+      "dialogue": {
+        "en": "Pained and heartbroken by their betrayal, the goose waited for its plain white wings to grow back, then flew away into the high mountains, never to return. The weeping family realized too late that unrestrained greed destroys the very source of abundance.",
+        "hi": "उनके विश्वासघात से दुखी और दुखी होकर, हंस ने अपने सादे सफेद पंखों के वापस उगने का इंतजार किया, फिर ऊंचे पहाड़ों में उड़ गया, और कभी वापस नहीं लौटा। रोते-बिलखते परिवार को बहुत देर से एहसास हुआ कि अनियंत्रित लालच प्रचुरता के स्रोत को ही नष्ट कर देता है।",
+        "ja": "ガチョウは彼らの裏切りに傷つき、傷心し、真っ白な羽が生えてくるのを待ってから、高い山へと飛び去ってしまい、二度と戻ってきませんでした。泣き叫ぶ家族は、際限のない貪欲が豊かさの源そのものを破壊してしまうことに遅すぎて気づきました。"
+      },
+      "stage_notes": "[Sound: Final ceremonial Hyoshigi clappers: Chon... Chon... Chon! Performer gently bows. Close Butai doors slowly.]",
+      "image_prompt": "Masterpiece Japanese Kamishibai card illustration. Scene from Temp1, Act 6: Ketsu-Owari (結-終) - The Moral & Philosophical Reflection: Pained and heartbroken by their betrayal, the goose waited for its plain white wings to grow back, then flew away into the high mountains, never to return. The weeping family realized too late that un. Character posture: Tranquil, meditative silhouette overlooking the serene landscape, emotion: Enlightened, peaceful, contemplative. Visual Style: Authentic fusion of Madhubani folk art, Mithila painting style, intricate fine double black outlines, vibrant natural plant dye colors, geometric floral borders, stylized folk figures, mineral pigments on handmade paper texture AND Edo period Ukiyo-e woodblock print, Hokusai and Hiroshige aesthetic, delicate washi paper grain, subtle bokashi gradation shading, relief woodcut outlines, traditional Japanese pigment color palette. Composition: Scenic golden sunset panorama with traditional calligraphy seal stamp, dramatic storytelling lighting, museum quality washi paper texture.",
+      "camera_angle": "Scenic golden sunset panorama with traditional calligraphy seal stamp",
+      "cultural_notes": "Lesson from Panchatantra: Harmonizing cultural storytelling traditions through wisdom."
+    }
+  ]
+}

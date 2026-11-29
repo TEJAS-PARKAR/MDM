@@ -7,6 +7,7 @@ from app.api.routes_narrative import router as narrative_router
 from app.api.routes_image import router as image_router
 from app.api.routes_audio import router as audio_router
 from app.api.routes_feedback import router as feedback_router
+from app.api.routes_story_upload import router as story_upload_router
 from app.pipeline.narrative_segmenter import narrative_segmenter
 from app.pipeline.image_generator import image_generator
 from app.pipeline.tts_generator import tts_generator
@@ -36,6 +37,7 @@ app.include_router(narrative_router, prefix=settings.API_PREFIX)
 app.include_router(image_router, prefix=settings.API_PREFIX)
 app.include_router(audio_router, prefix=settings.API_PREFIX)
 app.include_router(feedback_router, prefix=settings.API_PREFIX)
+app.include_router(story_upload_router, prefix=settings.API_PREFIX)
 
 @app.on_event("startup")
 async def startup_event():
@@ -44,6 +46,16 @@ async def startup_event():
     ('The Monkey and the Crocodile') so the frontend can load immediately with zero latency.
     """
     print("[AI-Kamishibai] Initializing platform and ensuring demo assets...")
+
+    # Load all previously saved user stories into memory
+    from app.api.routes_story_upload import _load_all_user_stories, _load_story_from_disk, ACTIVE_STORIES as UPLOAD_ACTIVE
+    from app.pipeline.narrative_segmenter import ACTIVE_STORIES
+    for meta in _load_all_user_stories():
+        story = _load_story_from_disk(meta["story_id"])
+        if story:
+            ACTIVE_STORIES[story.story_id] = story
+    print(f"[AI-Kamishibai] Loaded {len(ACTIVE_STORIES)} user stories from disk.")
+
     try:
         # Pre-seed sound effects
         tts_generator._ensure_sound_effects()

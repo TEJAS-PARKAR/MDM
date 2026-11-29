@@ -449,6 +449,27 @@ PRESET_STORIES: Dict[str, KamishibaiStory] = {
 # In-memory storage for active generated custom stories
 ACTIVE_STORIES: Dict[str, KamishibaiStory] = {}
 
+def _translate_free(text: str, target_lang: str) -> str:
+    """Free translation fallback using Google Translate API without keys."""
+    if not text.strip() or target_lang == "en":
+        return text
+    try:
+        import urllib.request
+        import urllib.parse
+        import json
+        q = urllib.parse.quote(text[:400])
+        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl={target_lang}&dt=t&q={q}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            translated = "".join(seg[0] for seg in data[0] if seg and seg[0])
+            if translated:
+                return translated
+    except Exception as e:
+        print(f"[NarrativeSegmenter] Free translation notice for {target_lang}: {e}")
+    return text
+
+
 class NarrativeSegmenter:
     """Orchestrates story segmentation using LangChain LLM or fallback heuristics."""
 
@@ -523,7 +544,16 @@ class NarrativeSegmenter:
                 ACTIVE_STORIES[preset.story_id] = preset
                 return preset
 
-        # 2. Try LLM pipeline if configured
+        # 2. Try Groq API if GROQ_API_KEY is configured
+        if settings.GROQ_API_KEY:
+            try:
+                story = self._segment_with_groq(story_text, title, source, indian_style, japanese_style)
+                ACTIVE_STORIES[story.story_id] = story
+                return story
+            except Exception as e:
+                print(f"[NarrativeSegmenter] Groq generation failed, falling back: {e}")
+
+        # 3. Try LangChain LLM pipeline if configured
         if self.llm:
             try:
                 story = self._segment_with_llm(story_text, title, source, indian_style, japanese_style)
@@ -536,6 +566,70 @@ class NarrativeSegmenter:
         story = self._heuristic_segment(story_text, title, source, indian_style, japanese_style)
         ACTIVE_STORIES[story.story_id] = story
         return story
+
+    def _segment_with_groq(
+        self,
+        story_text: str,
+        title: str,
+        source: str,
+        indian_style: str,
+        japanese_style: str
+    ) -> KamishibaiStory:
+        """Executes story segmentation and trilingual translation directly via Groq REST API."""
+        import urllib.request
+
+        ind_style_info = settings.INDIAN_STYLES.get(indian_style, settings.INDIAN_STYLES["madhubani"])
+        jap_style_info = settings.JAPANESE_STYLES.get(japanese_style, settings.JAPANESE_STYLES["ukiyoe"])
+
+        prompt_text = USER_SEGMENTATION_PROMPT.format(
+            title=title,
+            source=source,
+            indian_style=ind_style_info["name"],
+            indian_style_keywords=ind_style_info["keywords"],
+            japanese_style=jap_style_info["name"],
+            japanese_style_keywords=jap_style_info["keywords"],
+            story_text=story_text
+        )
+
+        system_msg = SYSTEM_NARRATIVE_SEGMENTER.format(
+            indian_style_name=ind_style_info["name"],
+            japanese_style_name=jap_style_info["name"]
+        ) if "{indian_style_name}" in SYSTEM_NARRATIVE_SEGMENTER else SYSTEM_NARRATIVE_SEGMENTER
+
+        payload = {
+            "model": settings.GROQ_MODEL,
+            "temperature": 0.7,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": system_msg},
+                {"role": "user", "content": prompt_text}
+            ]
+        }
+
+        req = urllib.request.Request(
+            "https://api.groq.com/openai/v1/chat/completions",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {settings.GROQ_API_KEY}",
+                "Content-Type": "application/json",
+                "User-Agent": "AI-Kamishibai/1.0"
+            },
+            method="POST"
+        )
+
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            result = json.loads(resp.read().decode("utf-8"))
+
+        raw_content = result["choices"][0]["message"]["content"]
+        data = json.loads(raw_content)
+
+        # Ensure slug & requested style IDs are preserved cleanly
+        slug = re.sub(r'[^a-zA-Z0-9]+', '-', title.lower()).strip('-') or "kamishibai-story"
+        data["story_id"] = data.get("story_id") or slug
+        data["indian_style"] = indian_style
+        data["japanese_style"] = japanese_style
+
+        return KamishibaiStory(**data)
 
     def _segment_with_llm(
         self,
@@ -689,8 +783,8 @@ class NarrativeSegmenter:
                     ],
                     dialogue=Dialogue(
                         en=chunk[:320],
-                        hi=f"कथा भाग {panel_id}: {chunk[:280]}",
-                        ja=f"第{panel_id}幕: {chunk[:280]}"
+                        hi=_translate_free(chunk[:320], "hi"),
+                        ja=_translate_free(chunk[:320], "ja")
                     ),
                     stage_notes=act_info["stage"],
                     image_prompt=img_prompt,

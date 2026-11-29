@@ -30,12 +30,24 @@ export default function StagePage() {
 
   // Load available presets list
   useEffect(() => {
-    fetch('/api/narrative/presets')
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data)) setStoryList(data);
-      })
-      .catch((err) => console.error('Error loading presets list:', err));
+    const loadAll = async () => {
+      try {
+        const [presetsRes, userRes] = await Promise.all([
+          fetch('/api/narrative/presets'),
+          fetch('/api/story/my-stories'),
+        ]);
+        const presets = presetsRes.ok ? await presetsRes.json() : [];
+        const userStories = userRes.ok ? await userRes.json() : [];
+        const combined = [
+          ...(Array.isArray(presets) ? presets : []),
+          ...(Array.isArray(userStories) ? userStories : []),
+        ];
+        setStoryList(combined);
+      } catch (err) {
+        console.error('Error loading stories list:', err);
+      }
+    };
+    loadAll();
   }, []);
 
   // Load selected story once router query is ready
@@ -47,34 +59,52 @@ export default function StagePage() {
     setError(null);
     setCurrentPanelIndex(0);
 
-    if (custom === 'true') {
-      try {
-        const stored = sessionStorage.getItem('current_custom_story');
-        if (stored) {
-          const parsed = JSON.parse(stored);
-          setStory(parsed);
-          setIsLoading(false);
-          return;
+    const loadStory = async () => {
+      // Try sessionStorage first (for stories just generated)
+      if (custom === 'true') {
+        try {
+          const stored = sessionStorage.getItem('current_custom_story');
+          if (stored) {
+            const parsed = JSON.parse(stored);
+            if (parsed.story_id === activeId) {
+              setStory(parsed);
+              setIsLoading(false);
+              return;
+            }
+          }
+        } catch (e) {
+          console.warn('Could not load custom story from session:', e);
         }
-      } catch (e) {
-        console.warn('Could not load custom story from session:', e);
-      }
-    }
 
-    fetch(`/api/narrative/presets/${activeId}`)
-      .then((res) => {
+        // Try backend user stories API
+        try {
+          const res = await fetch(`/api/story/my-stories/${activeId}`);
+          if (res.ok) {
+            const data = await res.json();
+            setStory(data);
+            setIsLoading(false);
+            return;
+          }
+        } catch (e) {
+          console.warn('Could not load user story from backend:', e);
+        }
+      }
+
+      // Load from presets API
+      try {
+        const res = await fetch(`/api/narrative/presets/${activeId}`);
         if (!res.ok) throw new Error(`Could not load story '${activeId}'`);
-        return res.json();
-      })
-      .then((data) => {
+        const data = await res.json();
         setStory(data);
         setIsLoading(false);
-      })
-      .catch((err) => {
+      } catch (err) {
         console.error('Fetch story error:', err);
         setError(err.message);
         setIsLoading(false);
-      });
+      }
+    };
+
+    loadStory();
   }, [router.isReady, story_id, custom]);
 
   // Complete Keyboard Shortcut Listener (Space, Left/Right Arrows, U/N)
@@ -173,7 +203,7 @@ export default function StagePage() {
                   className="px-3 py-1.5 bg-[#1e100a] border border-amber-900/60 rounded-lg text-xs font-medium text-amber-200 focus:outline-none focus:border-amber-400 cursor-pointer pr-7 appearance-none max-w-[140px] sm:max-w-none truncate transition-colors"
                 >
                   {storyList.map((s) => (
-                    <option key={s.id} value={s.id}>
+                    <option key={s.story_id || s.id} value={s.story_id || s.id}>
                       {s.title}
                     </option>
                   ))}

@@ -34,6 +34,8 @@ class Settings(BaseSettings):
 
     # API Keys (optional; system falls back to high-grade local neural & procedural generators)
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
+    GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
+    GROQ_MODEL: str = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
     STABILITY_API_KEY: str = os.getenv("STABILITY_API_KEY", "")
     HUGGINGFACE_TOKEN: str = os.getenv("HUGGINGFACE_TOKEN", "")

@@ -64,9 +64,18 @@ class TTSGenerator:
                 shutil.copy2(backend_path, frontend_path)
                 return backend_path
         except Exception as e:
-            print(f"[TTSGenerator] edge-tts error for {lang}: {e}. Utilizing acoustic fallback.")
+            print(f"[TTSGenerator] edge-tts unavailable for {lang}: {e}. Utilizing Google TTS fallback.")
 
-        # 2. Fallback: Generate an authentic acoustic waveform file
+        # 2. Free Google TTS Fallback (Real human voice in EN, HI, JA without API keys)
+        try:
+            if self._synthesize_google_tts(text=text, lang=lang, output_path=backend_path):
+                if backend_path.exists() and backend_path.stat().st_size > 500:
+                    shutil.copy2(backend_path, frontend_path)
+                    return backend_path
+        except Exception as e_gtts:
+            print(f"[TTSGenerator] Google TTS fallback notice: {e_gtts}")
+
+        # 3. Last-resort Offline Fallback: Generate an acoustic chime
         wav_filename = f"{story_id}_panel_{panel_id}_{lang}.wav"
         backend_wav = settings.AUDIO_DIR / wav_filename
         frontend_wav = settings.FRONTEND_AUDIO_DIR / wav_filename
@@ -130,6 +139,45 @@ class TTSGenerator:
                 print(f"[TTSGenerator] Failed to synthesize panel {panel_id} {lang}: {e}")
 
         return results
+
+    def _synthesize_google_tts(self, text: str, lang: str, output_path: Path) -> bool:
+        """
+        Synthesizes human voice audio using Google Translate TTS endpoint.
+        Free, reliable, no API keys needed, supports English, Hindi, and Japanese.
+        """
+        import urllib.request
+        import urllib.parse
+
+        g_lang = "ja" if lang == "ja" else ("hi" if lang == "hi" else "en")
+        words = text.split()
+        chunks = []
+        curr = []
+        curr_len = 0
+        for w in words:
+            if curr_len + len(w) + 1 > 160:
+                chunks.append(" ".join(curr))
+                curr = [w]
+                curr_len = len(w)
+            else:
+                curr.append(w)
+                curr_len += len(w) + 1
+        if curr:
+            chunks.append(" ".join(curr))
+
+        combined = bytearray()
+        for chunk in chunks:
+            if not chunk.strip():
+                continue
+            q = urllib.parse.quote(chunk.strip())
+            url = f"https://translate.google.com/translate_tts?ie=UTF-8&q={q}&tl={g_lang}&client=tw-ob"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                combined.extend(resp.read())
+
+        if len(combined) > 500:
+            output_path.write_bytes(combined)
+            return True
+        return False
 
     def _ensure_sound_effects(self):
         """Generates authentic traditional sound effects (Hyoshigi clappers, Taiko drum, Wind chime)."""

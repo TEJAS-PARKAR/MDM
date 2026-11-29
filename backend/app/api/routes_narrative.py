@@ -27,7 +27,14 @@ class PromptFormatRequest(BaseModel):
 @router.get("/presets")
 async def get_preset_stories():
     """Returns metadata for all pre-configured Panchatantra & Jataka tales."""
-    return narrative_segmenter.get_presets()
+    presets = narrative_segmenter.get_presets()
+    # Also include user-created stories
+    try:
+        from app.api.routes_story_upload import _load_all_user_stories
+        user_stories = _load_all_user_stories()
+        return presets + user_stories
+    except Exception:
+        return presets
 
 @router.get("/presets/{story_id}", response_model=KamishibaiStory)
 async def get_preset_story_detail(story_id: str):
