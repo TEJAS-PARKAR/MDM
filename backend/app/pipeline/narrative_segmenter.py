@@ -48,7 +48,7 @@ PRESET_STORIES: Dict[str, KamishibaiStory] = {
         title_translations={
             "en": "The Monkey and the Crocodile",
             "hi": "बंदर और मगरमच्छ",
-            "ja": "猿(さる)とワニの知恵(ちえ)くらべ"
+            "ja": "さると わにの ちえくらべ"
         },
         source_tradition="Panchatantra (Mitra-bheda)",
         indian_style="madhubani",
@@ -57,7 +57,7 @@ PRESET_STORIES: Dict[str, KamishibaiStory] = {
         moral={
             "en": "Presence of mind in moments of peril can conquer any treachery.",
             "hi": "संकट के समय बुद्धि और धैर्य से किसी भी विश्वासघात को जीता जा सकता है।",
-            "ja": "ピンチのときこそ、落(お)ち着(つ)いた知恵(ちえ)がいちばんの力(ちから)になります。"
+            "ja": "ぴんちの ときこそ、おちついた ちえが いちばんの ちからに なります。"
         },
         panels=[
             Panel(
@@ -74,7 +74,7 @@ PRESET_STORIES: Dict[str, KamishibaiStory] = {
                 dialogue=Dialogue(
                     en="Long ago, on the flowering banks of the great river, lived Raktamukha, a monkey of quick wit who feasted daily upon luscious purple rose-apples.",
                     hi="बहुत पुरानी बात है, नर्मदा नदी के सुरम्य तट पर जामुन के एक विशाल वृक्ष पर 'रक्तमुख' नाम का एक बुद्धिमान वानर रहता था।",
-                    ja="むかしむかし、大(おお)きな川(かわ)のほとりに、かしこい猿(さる)のラクタームカが、あまいむらさきの実(み)がなる大(おお)きな木(き)にすんでいました。"
+                    ja="むかしむかし、おおきな かわの ほとりに、かしこい さるの らくたむかが、あまい むらさきの みがつく おおきな きに すんでいました。"
                 ),
                 stage_notes="[Sound: Hyoshigi clappers - Chon-chon! Slowly slide card 1 into the Butai frame. Voice: Joyous, gentle cadence.]",
                 image_prompt="Masterpiece Kamishibai card. Golden monkey sitting upon a lush blooming Jamun tree with rich purple berries over a flowing river. Madhubani intricate double lines and sacred geometric leaves fused with Edo period Ukiyo-e woodcut waves, delicate washi paper texture, warm sunlight.",
@@ -101,7 +101,7 @@ PRESET_STORIES: Dict[str, KamishibaiStory] = {
                 dialogue=Dialogue(
                     en="One hot afternoon, Karalamukha the crocodile rested beneath the canopy. The generous monkey dropped sweetest fruits, sparking an enduring brotherhood between water and earth.",
                     hi="एक दिन करालमुख नाम का मगरमच्छ छाया में विश्राम करने आया। दयालु वानर ने अमृत जैसे मीठे जामुन नीचे गिराए, और दोनों में गहरी मित्रता हो गई।",
-                    ja="あるあつい日(ひ)、ワニのカララムカが木(き)かげに休(やす)みにきました。やさしい猿(さる)はあまい実(み)をわけてあげて、ふたりはたいせつな友(とも)だちになりました。"
+                    ja="ある あつい ひ、わにの かららむかが きかげに やすみに きました。やさしい さるは あまい みを わけてあげて、ふたりは たいせつな ともだちに なりました。"
                 ),
                 stage_notes="[Keep card steady. Performer speaks in warm conversational tones, gesturing outward.]",
                 image_prompt="Kamishibai painting. Monkey tossing purple berries down to an emerald crocodile resting on a riverbank. Madhubani fine lines and fish motifs combined with Hokusai-style woodblock river currents and bokashi gradient sands, peaceful afternoon glow.",
@@ -128,7 +128,7 @@ PRESET_STORIES: Dict[str, KamishibaiStory] = {
                 dialogue=Dialogue(
                     en="When the crocodile's wife tasted the divine nectar, dark greed gripped her heart. 'If the fruits are so sweet,' she hissed, 'imagine how delicious the monkey's heart must be! Bring him to me, or I shall starve!'",
                     hi="जब मगरमच्छ की पत्नी ने वे मीठे जामुन चखे, तो उसके मन में दुष्ट लोभ जाग उठा—'जो रोज़ ऐसे फल खाता है, उसका हृदय कितना मीठा होगा! मुझे उसका हृदय चाहिए!'",
-                    ja="そのおいしい実(み)をたべたワニの妻(つま)は、わるいことを考(かんが)えました。「こんなにあまい実(み)をたべる猿(さる)の心臓(しんぞう)は、きっともっとおいしいはず！つれてこないと、わたしは死(し)んでしまいます！」"
+                    ja="その おいしい みを たべた わにの つまは、わるい ことを かんがえました。「こんなに あまい みを たべる さるの しんぞうは、きっと もっと おいしいはず！つれてこないと、わたしは しんでしまいます！」"
                 ),
                 stage_notes="[Sound: Low sinister taiko drum roll - Dronnn... Narrator drops voice to a raspy, theatrical whisper.]",
                 image_prompt="Kamishibai dramatic card. Dark underwater cavern illuminated by moonlight. Menacing female crocodile with sharp teeth and greedy glowing eyes whispering to uneasy husband. Madhubani decorative aquatic motifs blended with dark Ukiyo-e ghost print aesthetic, eerie bioluminescent water.",
@@ -155,7 +155,7 @@ PRESET_STORIES: Dict[str, KamishibaiStory] = {
                 dialogue=Dialogue(
                     en="'My dear friend,' lied the heavy-hearted crocodile, 'my wife invites you for a splendid feast! Climb upon my back; I shall ferry you safely.' Trusting his companion, the monkey leaped aboard.",
                     hi="'मित्र!' मगरमच्छ ने भारी मन से झूठ कहा, 'मेरी पत्नी ने तुम्हें दावत पर बुलाया है। मेरी पीठ पर बैठो, मैं तुम्हें पार ले चलूंगा।' वानर ने निश्छल विश्वास से छलांग लगा दी।",
-                    ja="「友(とも)よ、妻(つま)がきみにごちそうをしたいと言(い)っているよ。ぼくの背中(せなか)にのって！」うそをつくワニ。猿(さる)はしんじて、ひろい背中(せなか)にとびのりました。"
+                    ja="「ともよ、つまが きみに ごちそうを したいと いっているよ。ぼくの せなかに のって！」うそを つく わに。さるは しんじて、ひろい せなかに とびのりました。"
                 ),
                 stage_notes="[Slowly slide card 3 out, revealing card 4 moving like a boat floating across waves. Voice is gentle yet carries foreboding undertone.]",
                 image_prompt="Theatrical Kamishibai card. Golden monkey riding on the back of an emerald crocodile in the middle of a swirling sacred river. Madhubani geometric water ripples fused with Great Wave of Kanagawa woodblock foam, dramatic mid-stream tension.",
@@ -182,7 +182,7 @@ PRESET_STORIES: Dict[str, KamishibaiStory] = {
                 dialogue=Dialogue(
                     en="In deep water, the crocodile began to sink. 'Forgive me, brother,' he groaned. 'My wife craves your sweet heart!' A chill struck the monkey, yet his brilliant mind remained razor sharp.",
                     hi="गहरे भंवर में मगरमच्छ डूबने लगा—'मुझे क्षमा करना मित्र, मेरी पत्नी तुम्हारा हृदय खाना चाहती है!' वानर का कलेजा कांप उठा, किंतु उसकी बुद्धि बिजली की तरह चमकी।",
-                    ja="川(かわ)のまんなかで、ワニはしずみはじめました。「ゆるしてくれ友(とも)よ…妻(つま)がきみの心臓(しんぞう)をたべたがっているんだ！」おどろく猿(さる)。でも、すぐにいいアイデアを思(おも)いつきました。"
+                    ja="かわの まんなかで、わには しずみはじめました。「ゆるしてくれ ともよ…つまが きみの しんぞうを たべたがっているんだ！」おどろく さる。でも、すぐに いい あいであを おもいつきました。"
                 ),
                 stage_notes="[Perform Nukikata: abruptly pull card halfway! Hold it frozen for 2 seconds. Sound: Sudden Hyoshigi CLACK! Voice: Sudden gasp, then calm resolve.]",
                 image_prompt="Kamishibai climax card. Monkey clinging to sinking crocodile in a dramatic swirling whirlpool. Ukiyo-e vortex waves and swirling foam with Madhubani intricate cosmic spiral patterns, intense lightning-like splash, suspenseful atmosphere.",
@@ -209,7 +209,7 @@ PRESET_STORIES: Dict[str, KamishibaiStory] = {
                 dialogue=Dialogue(
                     en="'Oh foolish brother!' laughed the monkey warmly. 'Why didn't you say so earlier? We monkeys keep our hearts safely hanging in the hollow of our tree! Turn around at once, and I will gladly fetch it for your queen!'",
                     hi="'अरे मूर्ख मित्र!' वानर खिलखिलाकर हंसा, 'यह पहले क्यों नहीं बताया? हम वानर तो अपना हृदय जामुन के खोखल में सुरक्षित रखते हैं! तुरंत वापस चलो, मैं सहर्ष ले आता हूँ!'",
-                    ja="「なーんだ、そんなことか！」猿(さる)はわらいました。「ぼくたち猿(さる)は、心臓(しんぞう)を木(き)のあなにしまっておくんだよ！はやく岸(きし)にもどろう、とってきてあげるから！」"
+                    ja="「なーんだ、そんな ことか！」さるは わらいました。「ぼくたち さるは、しんぞうを きの あなに しまっておくんだよ！はやく きしに もどろう、とってきてあげるから！」"
                 ),
                 stage_notes="[Fully slide the card into place. Performer adopts a broad theatrical laugh: 'Ha-ha-ha!' Audience chuckles.]",
                 image_prompt="Kamishibai card. Clever monkey laughing confidently atop crocodile's snout, pointing back to the glowing distant riverbank. Madhubani radiant sunburst pattern and Ukiyo-e expressive Kabuki-style comedic faces, whimsical and vibrant.",
@@ -236,7 +236,7 @@ PRESET_STORIES: Dict[str, KamishibaiStory] = {
                 dialogue=Dialogue(
                     en="The gullible beast paddled furiously back. The moment scales grazed the sand, Raktamukha leaped to safety high in the branches! 'O traitor,' he declared, 'can any creature live without its heart? Go tell your greedy wife that wit has defeated hunger!'",
                     hi="मूर्ख मगरमच्छ तेज़ी से तट की ओर लौटा। किनारा आते ही वानर ने बिजली की फुर्ती से पेड़ पर छलांग लगा दी! 'अरे विश्वासघाती! क्या कोई हृदय के बिना जीवित रह सकता है? तुम्हारी धूर्तता पर मेरी बुद्धि की विजय हुई!'",
-                    ja="だまされたワニはいそいで岸(きし)にもどりました。岸(きし)についたしゅんかん、猿(さる)はすばやく木(き)のえだにとびうつりました！「うそつきめ！心臓(しんぞう)のない動物(どうぶつ)なんているわけないだろう！きみのわるだくみは負(ま)けたんだよ！」"
+                    ja="だまされた わには いそいで きしに もどりました。きしに ついた しゅんかん、さるは すばやく きの えだに とびうつりました！「うそつきめ！しんぞうのない どうぶつなんか いるわけないだろう！きみの わるだくみは まけたんだよ！」"
                 ),
                 stage_notes="[Sound: Fast card slide with swoosh sound! Performer's voice resonates with triumphant moral authority.]",
                 image_prompt="Triumphant Kamishibai climax. Golden monkey perched victorious high in a magnificent blooming tree, laughing at a sullen green crocodile stranded below. Vibrant Madhubani peacock motifs in the branches with dramatic Ukiyo-e sunburst and rushing river waves, glorious victory.",
@@ -257,188 +257,12 @@ PRESET_STORIES: Dict[str, KamishibaiStory] = {
                 dialogue=Dialogue(
                     en="And so, trust broken can never be mended, but wisdom and courage will guide the righteous through the darkest waters. Thus ends our Kamishibai tale.",
                     hi="और इस प्रकार, टूटा हुआ विश्वास कभी नहीं जुड़ता, किंतु साहस और विवेक हर संकट से उबार लेते हैं। यही इस कथा की सीख है।",
-                    ja="いちどきれた信頼(しんらい)はもどりません。でも、勇気(ゆうき)と知恵(ちえ)があれば、どんなピンチものりこえられます。これにて、紙芝居(かみしばい)のおしまい。"
+                    ja="いちど きれた しんらいは もどりません。でも、ゆうきと ちえが あれば、どんな ぴんちも のりこえられます。これにて、かみしばいの おしまい。"
                 ),
                 stage_notes="[Sound: Final ceremonial Hyoshigi clappers: Chon... Chon... Chon! Performer gently bows. Close Butai doors slowly.]",
                 image_prompt="Kamishibai closing card. Spectacular sunset over the river Narmada with vermilion and indigo skies. Madhubani sacred lotus flower motifs framing the scene with Japanese Sumi-e silhouetted tree branches and gold leaf washi texture, contemplative and tranquil.",
                 camera_angle="Wide scenic sunset panorama with traditional calligraphy seal stamp",
                 cultural_notes="The Sanskrit moral: 'उपायेन हि यच्छक्यं न तच्छक्यं पराक्रमैः' (What can be achieved by stratagem cannot be achieved by mere force)."
-            )
-        ]
-    ),
-    "turtle-who-could-not-stop-talking": KamishibaiStory(
-        story_id="turtle-who-could-not-stop-talking",
-        title="The Turtle Who Couldn't Stop Talking",
-        title_translations={
-            "en": "The Turtle Who Couldn't Stop Talking",
-            "hi": "बातूनी कछुआ",
-            "ja": "おしゃべりな亀(かめ) (ジャータカ物語(ものがたり))"
-        },
-        source_tradition="Jataka Tales (Kacchapa Jataka)",
-        indian_style="warli",
-        japanese_style="sumie",
-        fusion_style_summary="Minimalist Warli white rice geometric stick figures on terracotta earth harmonized with fluid Sumi-e ink wash skies and zen negative space.",
-        moral={
-            "en": "A word spoken out of season brings destruction; silence is the jewel of the wise.",
-            "hi": "असमय बोला गया शब्द विनाश लाता है; मौन ही बुद्धिमानों का आभूषण है।",
-            "ja": "しゃべりすぎはわざわいのもと。しずかに考(かんが)えることが、かしこい人(ひと)のたからものです。"
-        },
-        panels=[
-            Panel(
-                panel_id=1,
-                scene_description="In a peaceful lake surrounded by ancient hills, a talkative turtle named Kambugriva lives in joyful friendship with two graceful wild geese, Sankha and Vikata.",
-                characters=[
-                    Character(
-                        name="Kambugriva (Turtle)",
-                        visual_features="Warli geometric shell with radiating white concentric rings",
-                        pose="Swimming happily with head poked out of the pond",
-                        expression="Chatty, smiling, eyes wide open"
-                    ),
-                    Character(
-                        name="Two Geese",
-                        visual_features="Fluid Sumi-e brushstroke white wings, elegant curved necks",
-                        pose="Gliding side-by-side above water",
-                        expression="Serene and loyal"
-                    )
-                ],
-                dialogue=Dialogue(
-                    en="Deep in the Himalayas, in a lotus-covered lake, lived Kambugriva the turtle and his dearest companions, two noble wild geese. The turtle had a heart of gold, but could never cease his endless chatter.",
-                    hi="हिमालय की तलहटी में एक सुंदर सरोवर में कम्बुग्रीव नाम का कछुआ अपने दो हंस मित्रों के साथ रहता था। कछुआ बहुत स्नेही था, पर अपनी बातूनी आदत पर उसका कोई नियंत्रण न था।",
-                    ja="むかし、きれいな蓮(はす)の池(いけ)に、おしゃべりずきな亀(かめ)と二羽(にわ)の白鳥(はくちょう)がなかよくすんでいました。亀(かめ)はやさしかったけれど、話(はな)しだすととまりませんでした。"
-                ),
-                stage_notes="[Sound: Soft wind chime. Slide card 1 smoothly into Butai frame. Voice: Melodic and steady.]",
-                image_prompt="Warli and Sumi-e fusion Kamishibai art. Terracotta background with white rice pigment Warli geometric turtle swimming in a lotus pond, two graceful Japanese Sumi-e ink wash geese flying overhead, Zen minimalist balance.",
-                camera_angle="Wide scenic view of serene mountain pond",
-                cultural_notes="From Jataka Tale No. 215, traditionally used by the Bodhisattva to teach restraint in speech."
-            ),
-            Panel(
-                panel_id=2,
-                scene_description="A harsh summer drought dries the lake into cracked terracotta clay. The fish perish, and the three friends must find a way to escape to the distant lake of Manasarovar.",
-                characters=[
-                    Character(
-                        name="Kambugriva (Turtle)",
-                        visual_features="Parched mud texture on shell",
-                        pose="Struggling upon cracked earth",
-                        expression="Despondent, anxious"
-                    ),
-                    Character(
-                        name="Geese",
-                        visual_features="Spread wings shielding friend from blazing sun",
-                        pose="Hovering protectively",
-                        expression="Deep concern and deliberation"
-                    )
-                ],
-                dialogue=Dialogue(
-                    en="A fierce drought struck the land; the waters vanished into parched cracked clay. To save their dear friend from perishing, the two geese devised an ingenious plan to carry him across the skies.",
-                    hi="भीषण सूखा पड़ा और सरोवर सूखकर दरार भरी मिट्टी में बदल गया। अपने मित्र के प्राण बचाने के लिए दोनों हंसों ने उसे आकाश मार्ग से दूर मानसरोवर ले जाने की अद्भुत युक्ति सोची।",
-                    ja="ひどい日照(ひで)りで池(いけ)の水(みず)がなくなってしまいました。友(とも)だちをたすけるため、白鳥(はくちょう)たちは一(いっ)ぽんの木(き)のぼうで亀(かめ)を空(そら)へはこぶいいアイデアを思(おも)いつきました。"
-                ),
-                stage_notes="[Sound: Low hum like heat waves. Narrator adopts a sorrowful yet determined tone.]",
-                image_prompt="Kamishibai painting. Cracked terracotta dry earth in Warli style with parched mud cracks, combined with fiery Sumi-e brushstrokes of blazing sun, two white ink birds consulting a stylized turtle.",
-                camera_angle="Low-angle view emphasizing parched desert-like terrain",
-                cultural_notes="Depiction of seasonal droughts in Indian literature symbolizing existential crises needing solidarity."
-            ),
-            Panel(
-                panel_id=3,
-                scene_description="The geese hold a sturdy wooden stick between their beaks, while the turtle clamps his jaws firmly onto the center. The geese give a stern warning: 'Keep your mouth shut, no matter what!'",
-                characters=[
-                    Character(
-                        name="Kambugriva (Turtle)",
-                        visual_features="Jaws clamped tight on center of wooden staff",
-                        pose="Suspended between the two birds",
-                        expression="Nodding vigorously with clenched jaw"
-                    ),
-                    Character(
-                        name="Two Geese",
-                        visual_features="Firm beaks holding the two ends of the staff",
-                        pose="Flapping powerful wings preparing for lift-off",
-                        expression="Stern and focused"
-                    )
-                ],
-                dialogue=Dialogue(
-                    en="'Bite the center of this stick with all your might,' warned the geese solemnly. 'If you utter even a single syllable, you will fall to your doom!' The turtle nodded, sealing his lips tight.",
-                    hi="'इस लकड़ी को अपने दांतों से कसकर पकड़ लो,' हंसों ने कड़ी चेतावनी दी। 'यदि तुमने एक भी शब्द बोलने के लिए मुंह खोला, तो गिरकर तुम्हारी मृत्यु निश्चित है!' कछुए ने दृढ़ता से सिर हिलाया।",
-                    ja="「この木(き)のぼうのまんなかをしっかりかんでね」白鳥(はくちょう)はやくそくさせました。「空(そら)をとんでいるあいだ、ぜったいに口(くち)をあけちゃだめだよ！」亀(かめ)は「うん」とうなずきました。"
-                ),
-                stage_notes="[Sound: Wooden clapper click - Chon! Voice: Stern, emphatic, dramatic warning.]",
-                image_prompt="Kamishibai card. Minimalist Warli stick figures and Sumi-e dynamic brushwork. Turtle biting a wooden stick held by two soaring geese, lifting above hills into a pale ink wash sky.",
-                camera_angle="Eye-level dynamic side view of departure",
-                cultural_notes="The stick symbolizes the vow of silence (*Mouna Vrata*), an ancient Indian ascetic discipline."
-            ),
-            Panel(
-                panel_id=4,
-                scene_description="They soar majestic across the clouds over towns and villages. People below gather, pointing and laughing at the ridiculous spectacle of a flying turtle.",
-                characters=[
-                    Character(
-                        name="Villagers below",
-                        visual_features="Warli geometric stick figures in festive circle formation",
-                        pose="Pointing fingers upward, clapping and shouting",
-                        expression="Mocking and astonished"
-                    ),
-                    Character(
-                        name="Kambugriva (Turtle)",
-                        visual_features="Eyes bulging with rising indignation",
-                        pose="Gliding high in sky, neck swelling with anger",
-                        expression="Infuriated, bursting to retort"
-                    )
-                ],
-                dialogue=Dialogue(
-                    en="Up into the azure heavens they soared! But as they passed over a crowded village, people gathered pointing and shouting: 'Look! What an absurd sight—two birds carrying a round foolish creature!'",
-                    hi="वे बादलों के पार उड़े! किंतु जैसे ही एक नगर के ऊपर से गुज़रे, लोग नीचे जमा होकर उपहास करने लगे: 'देखो-देखो! क्या हास्यास्पद दृश्य है—दो पक्षी एक मूर्ख कछुए को ढो रहे हैं!'",
-                    ja="まちの上(うえ)をとぶと、下(した)の人(ひと)たちがゆびをさしてさわぎはじめました。「見(み)て見て！鳥(とり)がへんな亀(かめ)をはこんでとんでいるよ！おもしろいなぁ！」"
-                ),
-                stage_notes="[Sound: Hubbub of murmuring voices. Narrator mimics the chattering crowd below, then turns to the turtle's swelling anger.]",
-                image_prompt="Warli tribal village below with rhythmic stick figures pointing up at a flying turtle held by two majestic Sumi-e geese against vast open sky, dramatic height and contrast.",
-                camera_angle="High bird's-eye view looking down from the heavens to the tiny villagers below",
-                cultural_notes="The crowd represents public opinion and mockery, the ultimate test of human ego and equanimity."
-            ),
-            Panel(
-                panel_id=5,
-                scene_description="Unable to endure the mockery, Kambugriva loses his temper. He opens his mouth to shout an insult, instantly losing his grip and tumbling from the sky.",
-                characters=[
-                    Character(
-                        name="Kambugriva (Turtle)",
-                        visual_features="Mouth wide open screaming, tumbling upside down through empty space",
-                        pose="Spinning downwards with limbs flailing",
-                        expression="Horror and immediate regret"
-                    ),
-                    Character(
-                        name="Two Geese",
-                        visual_features="Looking down in sorrow with wings outstretched",
-                        pose="Holding empty stick aloft in clear sky",
-                        expression="Heartbroken despair"
-                    )
-                ],
-                dialogue=Dialogue(
-                    en="Blinded by wounded pride, the turtle could bear it no longer. 'Eat your own dust!' he bellowed—and in that fateful instant, his jaws slipped, and he plummeted toward the earth.",
-                    hi="अपमान से तिलमिलाकर कछुआ अपना धैर्य खो बैठा। 'मेरी धूल चाटो!' जैसे ही उसने चिल्लाने के लिए मुंह खोला, लकड़ी छूट गई और वह तीव्र गति से नीचे गिर पड़ा।",
-                    ja="ばかにされておこった亀(かめ)は、ついさけんでしまいました。「おまえたちこそどろでもたべろ！」——そのしゅんかん、口(くち)からぼうがはなれて、亀(かめ)はまっさかさまにおちていきました。"
-                ),
-                stage_notes="[Sound: Sudden rapid card pull halfway down! Sound: Piercing shriek followed by Taiko thud - DON! Voice: Sudden crescendo to gasp.]",
-                image_prompt="Dramatic Kamishibai card. Spinning Warli-patterned turtle tumbling down through vertical Sumi-e ink streaks, two geese holding empty stick in high empty sky, sense of terrifying freefall.",
-                camera_angle="Dynamic steep vertical perspective capturing dizzying downward plunge",
-                cultural_notes="The classic tragic flaw of *Krodha* (uncontrolled wrath) annihilating years of friendship and safety."
-            ),
-            Panel(
-                panel_id=6,
-                scene_description="The two geese circle the quiet mountainside in silent mourning, while the narrator reflects on the eternal lesson of guarded speech.",
-                characters=[
-                    Character(
-                        name="Two Geese",
-                        visual_features="Silhouetted against mountain peaks",
-                        pose="Soaring away into the misty horizon",
-                        expression="Solemn and sorrowful"
-                    )
-                ],
-                dialogue=Dialogue(
-                    en="He who cannot control his tongue, even when saved by loyal friends, brings about his own undoing. Remember this lesson of the turtle, and let your words be few and wise.",
-                    hi="जो व्यक्ति सच्चे मित्रों की हितकारी सलाह पर भी अपनी वाणी पर नियंत्रण नहीं रख पाता, वह स्वयं अपना विनाश कर बैठता है। मौन ही सबसे बड़ा विवेक है।",
-                    ja="ちゅういをきかずに口(くち)をコントロールできないと、自分(じぶん)をきずつけてしまいます。ことばはていねいに、心(こころ)はおだやかに。これにて、紙芝居(かみしばい)のおしまい。"
-                ),
-                stage_notes="[Sound: Final gentle Hyoshigi clappers: Chon... Chon. The storyteller bows quietly.]",
-                image_prompt="Kamishibai closing card. Two majestic white geese disappearing into misty Sumi-e mountain peaks at dusk, Warli geometric border of protective tree branches, quiet contemplative atmosphere.",
-                camera_angle="Wide panoramic mountain vista with soft twilight tones",
-                cultural_notes="The Bodhisattva's verse from the Jataka: 'Truly, the turtle spoke and died; through his own speech he fell.'"
             )
         ]
     )
@@ -801,7 +625,7 @@ class NarrativeSegmenter:
             title_translations={
                 "en": title,
                 "hi": f"{title} (भारतीय लोककथा)",
-                "ja": f"{title} (インド昔話)"
+                "ja": f"{title} (いんどの むかしばなし)"
             },
             source_tradition=source,
             indian_style=indian_style,
@@ -810,7 +634,7 @@ class NarrativeSegmenter:
             moral={
                 "en": "True wisdom, courage, and presence of mind conquer every treachery.",
                 "hi": "सच्चा विवेक, साहस और बुद्धि प्रत्येक संकट पर विजय दिलाते हैं।",
-                "ja": "真の知恵と冷静さこそが、あらゆる試練を乗り越える光となる。"
+                "ja": "ほんとうの ちえと ゆうきが あれば、どんな ぴんちも のりこえられます。"
             },
             panels=panels
         )

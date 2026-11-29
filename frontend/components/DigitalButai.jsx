@@ -382,7 +382,12 @@ const DigitalButai = forwardRef(function DigitalButai(
                 className="w-full h-full object-cover"
               />
               {showSubtitles && (
-                <div className="absolute bottom-3 left-3 right-3 p-3.5 bg-black/85 border border-amber-900/60 rounded-xl shadow-2xl">
+                <div className="absolute bottom-3 left-3 right-3 p-3.5 bg-black/85 border border-amber-900/60 rounded-xl shadow-2xl space-y-1.5">
+                  {underneathPanel.scene_description && (
+                    <p className="text-[11px] md:text-xs font-sans italic text-amber-300/85 text-center leading-snug border-b border-amber-900/40 pb-1">
+                      {underneathPanel.scene_description}
+                    </p>
+                  )}
                   <p className="text-sm md:text-base font-serif text-amber-100 text-center leading-loose">
                     {currentLanguage === 'ja' ? (
                       <FuriganaText text={getPanelDialogueText(underneathPanel)} />
@@ -404,9 +409,14 @@ const DigitalButai = forwardRef(function DigitalButai(
                 className="w-full h-full object-cover"
               />
 
-              {/* Subtitles Overlay */}
+              {/* Subtitles Overlay (Scene Context + Dialogue) */}
               {showSubtitles && (
-                <div className="absolute bottom-3 left-3 right-3 p-3.5 bg-black/85 border border-amber-900/60 rounded-xl shadow-2xl">
+                <div className="absolute bottom-3 left-3 right-3 p-3.5 bg-black/85 border border-amber-900/60 rounded-xl shadow-2xl space-y-1.5">
+                  {topCardPanel.scene_description && (
+                    <p className="text-[11px] md:text-xs font-sans italic text-amber-300/85 text-center leading-snug border-b border-amber-900/40 pb-1">
+                      {topCardPanel.scene_description}
+                    </p>
+                  )}
                   <p className="text-sm md:text-base font-serif text-amber-100 text-center leading-loose">
                     {currentLanguage === 'ja' ? (
                       <FuriganaText text={getPanelDialogueText(topCardPanel)} />

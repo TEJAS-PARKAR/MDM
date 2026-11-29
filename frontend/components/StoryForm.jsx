@@ -70,7 +70,7 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
     {
       id: 'monkey-and-crocodile',
       title: 'The Monkey and the Crocodile',
-      titleNative: 'बंदर और मगरमच्छ • 猿とワニ',
+      titleNative: 'बंदर और मगरमच्छ • さると わに',
       tradition: 'Panchatantra (Mitra-bheda)',
       indianStyle: 'madhubani',
       japaneseStyle: 'ukiyoe',
@@ -78,18 +78,6 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
       desc: 'A clever monkey outsmarts a treacherous crocodile by claiming his heart is safely stored in a rose-apple tree.',
       moral: 'Presence of mind conquers any betrayal.',
       panels: 8
-    },
-    {
-      id: 'turtle-who-could-not-stop-talking',
-      title: "The Turtle Who Couldn't Stop Talking",
-      titleNative: 'बातूनी कछुआ • おしゃべりな亀',
-      tradition: 'Jataka Tales (Kacchapa Jataka)',
-      indianStyle: 'warli',
-      japaneseStyle: 'sumie',
-      fusion: 'Warli Terracotta Tribal × Zen Sumi-e Ink Wash Skies',
-      desc: 'Two loyal geese carry a talkative turtle across the sky on a stick, but mockery from villagers tempts him into fatal speech.',
-      moral: 'Silence is the jewel of the wise.',
-      panels: 6
     }
   ];
 
@@ -198,7 +186,7 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
 
       {/* TAB 1: CURATED CLASSICS PRESETS */}
       {activeTab === 'preset' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 animate-panel-reveal">
+        <div className="max-w-xl mx-auto animate-panel-reveal">
           {presetStories.map((story) => (
             <div
               key={story.id}
