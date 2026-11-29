@@ -58,7 +58,7 @@ Output format must be a JSON object with:
     - "characters": list of {{"name": "...", "visual_features": "...", "pose": "...", "expression": "..."}}
     - "dialogue": {{"en": "...", "hi": "...", "ja": "..."}}
     - "stage_notes": Kamishibai performer directions (card sliding speed, vocal inflection, sound triggers)
-    - "image_prompt": Detailed diffusion prompt combining {indian_style} and {japanese_style} aesthetics, camera angle, and scene composition
+    - "image_prompt":  Concise visual SDXL prompt (max 30 words) describing ONLY the concrete subject, action, setting, camera angle, and {indian_style} + {japanese_style} art style with crisp linework, rich colors, no text
     - "camera_angle": e.g. "Wide establishing shot", "Dramatic low-angle close-up", "Dynamic dynamic side profile"
     - "cultural_notes": Brief note explaining the Indian folklore motif and its Japanese cultural resonance
 """
