@@ -16,6 +16,11 @@ import {
 
 const RECIPIENT_EMAIL = 'tejas.parkar23@pccoepune.org';
 
+// FormSubmit.co endpoint — sends email directly from the browser.
+// First submission triggers a one-time confirmation email to the recipient.
+// After confirming, all future submissions auto-deliver.
+const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
+
 const OCCUPATION_SUGGESTIONS = [
   'Student',
   'Educator',
@@ -54,7 +59,7 @@ export default function FeedbackWidget() {
     return () => window.removeEventListener('open-feedback-modal', handleOpen);
   }, []);
 
-  // Body scroll lock, modal flag for stage hotkeys, Escape key, and focus management
+  // Body scroll lock, modal flag for stage hotkeys, Escape key, focus
   useEffect(() => {
     if (!isOpen) {
       delete document.body.dataset.modalOpen;
@@ -71,9 +76,7 @@ export default function FeedbackWidget() {
     }, 60);
 
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setIsOpen(false);
-      }
+      if (e.key === 'Escape') setIsOpen(false);
     };
     window.addEventListener('keydown', handleKeyDown);
 
@@ -84,20 +87,6 @@ export default function FeedbackWidget() {
       document.body.style.overflow = prevOverflow;
     };
   }, [isOpen]);
-
-  const buildMailtoUrl = () => {
-    const subject = encodeURIComponent(
-      `[AI Kamishibai Feedback] ${name.trim() || 'User'} (${occupation.trim() || 'Visitor'})`
-    );
-    const body = encodeURIComponent(
-      `Name: ${name.trim()}\n` +
-      `Occupation: ${occupation.trim()}\n` +
-      `Page: ${router.asPath}\n\n` +
-      `Feedback:\n${feedback.trim()}\n\n` +
-      `Suggestions:\n${suggestions.trim() || 'None provided'}`
-    );
-    return `mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
-  };
 
   const resetForm = () => {
     setName('');
@@ -113,6 +102,68 @@ export default function FeedbackWidget() {
     setErrorMsg('');
   };
 
+  /**
+   * Sends feedback email via FormSubmit.co (browser → FormSubmit → recipient inbox).
+   * Returns { sent: boolean, note: string }
+   */
+  const sendViaFormSubmit = async (formData) => {
+    try {
+      const res = await fetch(FORMSUBMIT_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: `[AI Kamishibai Feedback] ${formData.name} (${formData.occupation})`,
+          _template: 'table',
+          _captcha: 'false',
+          Name: formData.name,
+          Occupation: formData.occupation,
+          Feedback: formData.feedback,
+          Suggestions: formData.suggestions || 'None provided',
+          'Page Context': formData.page_context || 'App',
+          'Submitted At': new Date().toLocaleString()
+        })
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (res.ok && String(data.success).toLowerCase() === 'true') {
+        return { sent: true, note: `Email delivered to ${RECIPIENT_EMAIL}.` };
+      }
+
+      // FormSubmit returns success:"false" when the email hasn't been confirmed yet
+      return {
+        sent: false,
+        note: data.message || `FormSubmit responded with HTTP ${res.status}.`
+      };
+    } catch (err) {
+      return { sent: false, note: err.message || 'Network error reaching email service.' };
+    }
+  };
+
+  /**
+   * Saves feedback to the backend (local JSONL persistence).
+   * Returns { saved: boolean, data: object|null, note: string }
+   */
+  const saveToBackend = async (formData) => {
+    try {
+      const res = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        return { saved: true, data, note: 'Saved to server.' };
+      }
+      return { saved: false, data: null, note: data.detail || 'Server save failed.' };
+    } catch (err) {
+      return { saved: false, data: null, note: err.message || 'Could not reach server.' };
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg('');
@@ -123,33 +174,38 @@ export default function FeedbackWidget() {
     }
 
     setIsSubmitting(true);
-    try {
-      const res = await fetch('/api/feedback', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          occupation: occupation.trim(),
-          feedback: feedback.trim(),
-          suggestions: suggestions.trim(),
-          page_context: router.asPath
-        })
-      });
 
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(data.detail || 'Could not submit feedback right now.');
-      }
+    const formData = {
+      name: name.trim(),
+      occupation: occupation.trim(),
+      feedback: feedback.trim(),
+      suggestions: suggestions.trim(),
+      page_context: router.asPath
+    };
 
-      setSubmittedResult({
-        ...data,
-        mailtoUrl: buildMailtoUrl()
-      });
-    } catch (err) {
-      setErrorMsg(err.message || 'Network error while sending feedback.');
-    } finally {
-      setIsSubmitting(false);
+    // Fire both in parallel: backend save + email delivery
+    const [backendResult, emailResult] = await Promise.all([
+      saveToBackend(formData),
+      sendViaFormSubmit(formData)
+    ]);
+
+    setIsSubmitting(false);
+
+    // At least one must succeed
+    if (!backendResult.saved && !emailResult.sent) {
+      setErrorMsg(
+        'Could not submit feedback. Please check your internet connection and try again.'
+      );
+      return;
     }
+
+    setSubmittedResult({
+      submission_id: backendResult.data?.submission_id || '',
+      recipient: RECIPIENT_EMAIL,
+      email_sent: emailResult.sent,
+      email_note: emailResult.note,
+      backend_saved: backendResult.saved
+    });
   };
 
   return (
@@ -187,13 +243,12 @@ export default function FeedbackWidget() {
                   <MessageSquareHeart className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 id="feedback-modal-title" className="font-serif font-bold text-base text-amber-100">
+                  <h2
+                    id="feedback-modal-title"
+                    className="font-serif font-bold text-base text-amber-100"
+                  >
                     Share Your Feedback
                   </h2>
-                  <p className="text-[11px] text-amber-300/75 flex items-center gap-1">
-                    <Mail className="w-3 h-3 text-amber-400" />
-                    <span>Sent to {RECIPIENT_EMAIL}</span>
-                  </p>
                 </div>
               </div>
 
@@ -210,6 +265,7 @@ export default function FeedbackWidget() {
             {/* Body */}
             <div className="p-6 max-h-[82vh] overflow-y-auto">
               {submittedResult ? (
+                /* ───── SUCCESS SCREEN ───── */
                 <div className="text-center space-y-4 py-3 animate-panel-reveal">
                   <div className="w-14 h-14 mx-auto rounded-full bg-emerald-950/70 border border-emerald-500/50 flex items-center justify-center text-emerald-400">
                     <CheckCircle2 className="w-8 h-8" />
@@ -220,36 +276,31 @@ export default function FeedbackWidget() {
                       Thank You for Your Feedback!
                     </h3>
                     <p className="text-xs text-amber-200/80 leading-relaxed">
-                      {submittedResult.delivery_method === 'smtp' ||
-                      submittedResult.delivery_method === 'formsubmit' ? (
+                      {submittedResult.email_sent ? (
                         <>
-                          Your response has been dispatched to{' '}
-                          <strong className="text-amber-300">{submittedResult.recipient}</strong>.
+                          Your feedback has been recorded successfully.
                         </>
                       ) : (
                         <>
-                          Your response was saved (ID:{' '}
-                          <code className="text-amber-300">{submittedResult.submission_id}</code>).{' '}
-                          {submittedResult.message}
+                          Your feedback has been recorded
+                          {submittedResult.submission_id && (
+                            <>
+                              {' '}
+                              (ID:{' '}
+                              <code className="text-amber-300">
+                                {submittedResult.submission_id}
+                              </code>
+                              )
+                            </>
+                          )}
+                          . The email service may need a one-time activation — please
+                          check <strong className="text-amber-300">{submittedResult.recipient}</strong> for
+                          a confirmation email from FormSubmit and click the link to
+                          activate future email delivery.
                         </>
                       )}
                     </p>
                   </div>
-
-                  {submittedResult.delivery_method === 'saved_local' && (
-                    <div className="p-3.5 rounded-xl bg-amber-950/50 border border-amber-800/60 text-left space-y-2.5">
-                      <p className="text-[11px] text-amber-200/85 leading-relaxed">
-                        Want to send a copy directly from your own mail app right now?
-                      </p>
-                      <a
-                        href={submittedResult.mailtoUrl}
-                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition-colors"
-                      >
-                        <Mail className="w-3.5 h-3.5" />
-                        <span>Open in Email App</span>
-                      </a>
-                    </div>
-                  )}
 
                   <div className="flex items-center justify-center gap-3 pt-2">
                     <button
@@ -272,28 +323,25 @@ export default function FeedbackWidget() {
                   </div>
                 </div>
               ) : (
+                /* ───── FEEDBACK FORM ───── */
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {errorMsg && (
                     <div className="p-3 rounded-xl bg-red-950/60 border border-red-700/60 text-red-200 text-xs flex items-start gap-2.5">
                       <AlertCircle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
-                      <div className="space-y-1.5 flex-1">
-                        <p>{errorMsg}</p>
-                        <a
-                          href={buildMailtoUrl()}
-                          className="inline-flex items-center gap-1 text-[11px] text-amber-300 hover:text-amber-200 underline"
-                        >
-                          <Mail className="w-3 h-3" />
-                          Or email {RECIPIENT_EMAIL} directly
-                        </a>
-                      </div>
+                      <p className="flex-1">{errorMsg}</p>
                     </div>
                   )}
 
                   {/* Name */}
                   <div>
-                    <label htmlFor="fb-name" className="flex items-center gap-1.5 text-xs font-semibold text-amber-200 mb-1.5">
+                    <label
+                      htmlFor="fb-name"
+                      className="flex items-center gap-1.5 text-xs font-semibold text-amber-200 mb-1.5"
+                    >
                       <User className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Name <span className="text-amber-500">*</span></span>
+                      <span>
+                        Name <span className="text-amber-500">*</span>
+                      </span>
                     </label>
                     <input
                       ref={nameInputRef}
@@ -310,9 +358,14 @@ export default function FeedbackWidget() {
 
                   {/* Occupation */}
                   <div>
-                    <label htmlFor="fb-occupation" className="flex items-center gap-1.5 text-xs font-semibold text-amber-200 mb-1.5">
+                    <label
+                      htmlFor="fb-occupation"
+                      className="flex items-center gap-1.5 text-xs font-semibold text-amber-200 mb-1.5"
+                    >
                       <Briefcase className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Occupation <span className="text-amber-500">*</span></span>
+                      <span>
+                        Occupation <span className="text-amber-500">*</span>
+                      </span>
                     </label>
                     <input
                       id="fb-occupation"
@@ -330,11 +383,10 @@ export default function FeedbackWidget() {
                           key={item}
                           type="button"
                           onClick={() => setOccupation(item)}
-                          className={`px-2.5 py-1 rounded-full text-[11px] border transition-colors ${
-                            occupation.toLowerCase() === item.toLowerCase()
-                              ? 'bg-amber-600/80 border-amber-400 text-white font-medium'
-                              : 'bg-black/30 border-amber-900/50 text-amber-300/80 hover:border-amber-600 hover:text-amber-100'
-                          }`}
+                          className={`px-2.5 py-1 rounded-full text-[11px] border transition-colors ${occupation.toLowerCase() === item.toLowerCase()
+                            ? 'bg-amber-600/80 border-amber-400 text-white font-medium'
+                            : 'bg-black/30 border-amber-900/50 text-amber-300/80 hover:border-amber-600 hover:text-amber-100'
+                            }`}
                         >
                           {item}
                         </button>
@@ -345,11 +397,18 @@ export default function FeedbackWidget() {
                   {/* Feedback */}
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label htmlFor="fb-feedback" className="flex items-center gap-1.5 text-xs font-semibold text-amber-200">
+                      <label
+                        htmlFor="fb-feedback"
+                        className="flex items-center gap-1.5 text-xs font-semibold text-amber-200"
+                      >
                         <MessageSquare className="w-3.5 h-3.5 text-amber-400" />
-                        <span>Feedback <span className="text-amber-500">*</span></span>
+                        <span>
+                          Feedback <span className="text-amber-500">*</span>
+                        </span>
                       </label>
-                      <span className="text-[10px] text-amber-500/70">{feedback.length}/4000</span>
+                      <span className="text-[10px] text-amber-500/70">
+                        {feedback.length}/4000
+                      </span>
                     </div>
                     <textarea
                       id="fb-feedback"
@@ -366,11 +425,21 @@ export default function FeedbackWidget() {
                   {/* Suggestions */}
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label htmlFor="fb-suggestions" className="flex items-center gap-1.5 text-xs font-semibold text-amber-200">
+                      <label
+                        htmlFor="fb-suggestions"
+                        className="flex items-center gap-1.5 text-xs font-semibold text-amber-200"
+                      >
                         <Lightbulb className="w-3.5 h-3.5 text-amber-400" />
-                        <span>Suggestions <span className="text-[11px] font-normal text-amber-400/70">(optional)</span></span>
+                        <span>
+                          Suggestions{' '}
+                          <span className="text-[11px] font-normal text-amber-400/70">
+                            (optional)
+                          </span>
+                        </span>
                       </label>
-                      <span className="text-[10px] text-amber-500/70">{suggestions.length}/4000</span>
+                      <span className="text-[10px] text-amber-500/70">
+                        {suggestions.length}/4000
+                      </span>
                     </div>
                     <textarea
                       id="fb-suggestions"
