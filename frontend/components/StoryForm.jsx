@@ -1,12 +1,19 @@
 import React, { useState } from 'react';
-import { 
-  Sparkles, Palette, BookOpen, Layers, Wand2, 
-  ArrowRight, CheckCircle2, Loader2, RefreshCw 
+import {
+  Sparkles,
+  Palette,
+  Layers,
+  Wand2,
+  ArrowRight,
+  Loader2,
+  RefreshCw,
+  AlertCircle,
+  X
 } from 'lucide-react';
 
 export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
   const [activeTab, setActiveTab] = useState('preset'); // 'preset' or 'custom'
-  
+
   // Custom Story State
   const [title, setTitle] = useState('');
   const [source, setSource] = useState('Panchatantra');
@@ -15,28 +22,26 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
   const [japaneseStyle, setJapaneseStyle] = useState('ukiyoe');
   const [isGenerating, setIsGenerating] = useState(false);
   const [generationStep, setGenerationStep] = useState('');
+  const [formError, setFormError] = useState('');
 
   const indianStyles = [
     {
       id: 'madhubani',
       name: 'Madhubani (Mithila)',
       region: 'Bihar, India',
-      desc: 'Intricate fine double lines, geometric motifs, and vibrant natural pigments.',
-      badgeColor: 'border-red-600/60 bg-red-950/40 text-red-200'
+      desc: 'Intricate fine double lines, geometric motifs, and vibrant natural pigments.'
     },
     {
       id: 'warli',
       name: 'Warli Tribal Art',
       region: 'Maharashtra, India',
-      desc: 'Rhythmic white-rice geometric stick figures on terracotta red clay.',
-      badgeColor: 'border-amber-600/60 bg-amber-950/40 text-amber-200'
+      desc: 'Rhythmic white-rice geometric stick figures on terracotta red clay.'
     },
     {
       id: 'pattachitra',
       name: 'Pattachitra Scroll',
       region: 'Odisha, India',
-      desc: 'Ornate scroll paintings with bold contour lines and mythological borders.',
-      badgeColor: 'border-blue-600/60 bg-blue-950/40 text-blue-200'
+      desc: 'Ornate scroll paintings with bold contour lines and mythological borders.'
     }
   ];
 
@@ -45,22 +50,19 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
       id: 'ukiyoe',
       name: 'Ukiyo-e Woodblock',
       era: 'Edo Period',
-      desc: 'Hokusai & Hiroshige woodcut contours, wave foam, and subtle bokashi gradients.',
-      badgeColor: 'border-cyan-600/60 bg-cyan-950/40 text-cyan-200'
+      desc: 'Hokusai & Hiroshige woodcut contours, wave foam, and subtle bokashi gradients.'
     },
     {
       id: 'sumie',
       name: 'Sumi-e Ink Wash',
       era: 'Muromachi Period',
-      desc: 'Dynamic Zen calligraphy brushwork, splashing haboku ink, and negative space.',
-      badgeColor: 'border-slate-500/60 bg-slate-900/60 text-slate-200'
+      desc: 'Dynamic Zen calligraphy brushwork, splashing haboku ink, and negative space.'
     },
     {
       id: 'anime90s',
       name: '90s Retro Cel Anime',
       era: 'Showa/Heisei Era',
-      desc: 'Hand-painted cel shading, 35mm grain, expressive character eyes, and nostalgic warmth.',
-      badgeColor: 'border-purple-600/60 bg-purple-950/40 text-purple-200'
+      desc: 'Hand-painted cel shading, 35mm grain, expressive character eyes, and nostalgic warmth.'
     }
   ];
 
@@ -95,6 +97,7 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
     e.preventDefault();
     if (!storyText.trim()) return;
 
+    setFormError('');
     setIsGenerating(true);
     setGenerationStep('Decomposing narrative into Kamishibai theatrical panels...');
 
@@ -103,8 +106,8 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          title: title || 'Indian Folk Tale',
-          source: source,
+          title: title.trim() || 'Indian Folk Tale',
+          source,
           story_text: storyText,
           indian_style: indianStyle,
           japanese_style: japaneseStyle
@@ -112,39 +115,39 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
       });
 
       if (!response.ok) {
-        throw new Error('Failed to segment story');
+        const errPayload = await response.json().catch(() => ({}));
+        throw new Error(errPayload.detail || 'Failed to segment story');
       }
 
       setGenerationStep('Synthesizing Indo-Japanese fusion card artwork & multilingual audio...');
       const storyData = await response.json();
 
-      // Trigger batch image & audio pre-synthesis with full story data
-      await fetch('/api/image/batch-generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ story_id: storyData.story_id, story_data: storyData })
-      }).catch(() => {});
+      // Run image & audio batch generation in parallel for faster turnaround
+      await Promise.all([
+        fetch('/api/image/batch-generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ story_id: storyData.story_id, story_data: storyData })
+        }).catch(() => { }),
+        fetch('/api/audio/batch-synthesize', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ story_id: storyData.story_id, story_data: storyData })
+        }).catch(() => { })
+      ]);
 
-      await fetch('/api/audio/batch-synthesize', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ story_id: storyData.story_id, story_data: storyData })
-      }).catch(() => {});
-
-      setGenerationStep('Preparing Digital Butai stage...');
-      setTimeout(() => {
-        setIsGenerating(false);
-        if (onStoryGenerated) onStoryGenerated(storyData);
-      }, 1000);
-
+      setGenerationStep('Opening Digital Butai stage...');
+      setIsGenerating(false);
+      if (onStoryGenerated) onStoryGenerated(storyData);
     } catch (err) {
       console.error(err);
       setIsGenerating(false);
-      alert('Error orchestrating story: ' + err.message);
+      setFormError(err.message || 'Could not generate Kamishibai story.');
     }
   };
 
   const loadSampleStory = () => {
+    setFormError('');
     setTitle('The Loyal Mongoose');
     setSource('Panchatantra');
     setIndianStyle('pattachitra');
@@ -156,38 +159,37 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
 
   return (
     <div className="w-full max-w-4xl mx-auto bg-[#1a0f0a] border border-amber-900/60 rounded-2xl p-6 md:p-8 shadow-2xl">
-      
       {/* Header Tabs */}
-      <div className="flex items-center justify-between border-b border-amber-900/50 pb-5 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-amber-900/50 pb-5 mb-6">
         <div>
           <h2 className="text-xl md:text-2xl font-serif font-bold text-amber-200 flex items-center gap-2.5">
-            <Palette className="w-6 h-6 text-amber-400" />
+            <Palette className="w-6 h-6 text-amber-400 flex-shrink-0" />
             <span>Kamishibai Story Studio (紙芝居スタジオ)</span>
           </h2>
-          <p className="text-xs md:text-sm text-amber-300/70 font-sans mt-0.5">
+          <p className="text-xs md:text-sm text-amber-300/75 font-sans mt-1">
             Choose a canonical Panchatantra tale or input your own Indian folklore for cross-cultural adaptation
           </p>
         </div>
 
         {/* Tab switch */}
-        <div className="flex items-center p-1 bg-black/40 border border-amber-900/40 rounded-xl">
+        <div className="flex items-center self-start sm:self-auto p-1 bg-black/40 border border-amber-900/40 rounded-xl flex-shrink-0">
           <button
+            type="button"
             onClick={() => setActiveTab('preset')}
-            className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              activeTab === 'preset'
+            className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 ${activeTab === 'preset'
                 ? 'bg-amber-600 text-white shadow-md'
-                : 'text-amber-300/70 hover:text-amber-200'
-            }`}
+                : 'text-amber-300/75 hover:text-amber-100'
+              }`}
           >
             Curated Classics
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('custom')}
-            className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              activeTab === 'custom'
+            className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 ${activeTab === 'custom'
                 ? 'bg-amber-600 text-white shadow-md'
-                : 'text-amber-300/70 hover:text-amber-200'
-            }`}
+                : 'text-amber-300/75 hover:text-amber-100'
+              }`}
           >
             Create Custom Story
           </button>
@@ -196,11 +198,11 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
 
       {/* TAB 1: CURATED CLASSICS PRESETS */}
       {activeTab === 'preset' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 animate-panel-reveal">
           {presetStories.map((story) => (
             <div
               key={story.id}
-              className="p-5 rounded-xl bg-gradient-to-br from-[#24150e] to-[#160c07] border-2 border-amber-900/50 hover:border-amber-500/80 transition-all duration-300 flex flex-col justify-between group shadow-lg"
+              className="p-5 rounded-xl bg-gradient-to-br from-[#24150e] to-[#160c07] border-2 border-amber-900/50 hover:border-amber-500/80 transition-colors duration-200 flex flex-col justify-between group shadow-lg"
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
@@ -236,11 +238,12 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
               </div>
 
               <button
-                onClick={() => onSelectPreset(story.id)}
-                className="w-full mt-2 py-2.5 px-4 rounded-lg bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold tracking-wider uppercase transition-colors shadow-md flex items-center justify-center gap-2 group-hover:shadow-amber-900/50"
+                type="button"
+                onClick={() => onSelectPreset(story)}
+                className="w-full mt-2 py-2.5 px-4 rounded-lg bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold tracking-wider uppercase transition-colors shadow-md flex items-center justify-center gap-2"
               >
                 <span>Load in Digital Butai</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
               </button>
             </div>
           ))}
@@ -249,8 +252,24 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
 
       {/* TAB 2: CREATE CUSTOM STORY */}
       {activeTab === 'custom' && (
-        <form onSubmit={handleGenerateCustom} className="space-y-6">
-          
+        <form onSubmit={handleGenerateCustom} className="space-y-6 animate-panel-reveal">
+          {formError && (
+            <div className="p-3.5 rounded-xl bg-red-950/60 border border-red-700/60 text-red-200 text-xs flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-red-400 flex-shrink-0" />
+                <span>{formError}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setFormError('')}
+                className="p-1 rounded hover:bg-black/30 text-red-300"
+                aria-label="Dismiss error"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+
           {/* Title and Source */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
@@ -263,7 +282,7 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. The Loyal Mongoose"
                 required
-                className="w-full px-3.5 py-2.5 bg-black/40 border border-amber-900/60 rounded-lg text-sm text-amber-100 placeholder-amber-700 focus:outline-none focus:border-amber-400"
+                className="w-full px-3.5 py-2.5 bg-black/40 border border-amber-900/60 rounded-lg text-sm text-amber-100 placeholder-amber-700 focus:outline-none focus:border-amber-400 transition-colors"
               />
             </div>
 
@@ -274,7 +293,7 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
               <select
                 value={source}
                 onChange={(e) => setSource(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-black/40 border border-amber-900/60 rounded-lg text-sm text-amber-100 focus:outline-none focus:border-amber-400"
+                className="w-full px-3.5 py-2.5 bg-black/40 border border-amber-900/60 rounded-lg text-sm text-amber-100 focus:outline-none focus:border-amber-400 transition-colors"
               >
                 <option value="Panchatantra">Panchatantra (Mitra-bheda / Mitra-prapti)</option>
                 <option value="Jataka Tales">Jataka Tales (Buddhist Folklore)</option>
@@ -286,13 +305,12 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
 
           {/* TWO-WAY VISUAL STYLE MATRIX SELECTOR */}
           <div className="space-y-4">
-            <label className="block text-xs font-bold text-amber-200 uppercase tracking-wider flex items-center gap-2">
+            <label className="text-xs font-bold text-amber-200 uppercase tracking-wider flex items-center gap-2">
               <Layers className="w-4 h-4 text-amber-400" />
               <span>Indo-Japanese Cross-Cultural Style Synthesis Matrix</span>
             </label>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              
               {/* Indian Folk Style Selection */}
               <div className="p-4 rounded-xl bg-black/30 border border-amber-900/50">
                 <span className="text-xs font-bold text-amber-400 block mb-2">
@@ -302,12 +320,10 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
                   {indianStyles.map((style) => (
                     <label
                       key={style.id}
-                      onClick={() => setIndianStyle(style.id)}
-                      className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-all ${
-                        indianStyle === style.id
+                      className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors duration-150 ${indianStyle === style.id
                           ? 'border-amber-400 bg-amber-950/60 shadow-md ring-1 ring-amber-400/40'
                           : 'border-amber-900/40 bg-black/20 hover:border-amber-700/60'
-                      }`}
+                        }`}
                     >
                       <input
                         type="radio"
@@ -337,12 +353,10 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
                   {japaneseStyles.map((style) => (
                     <label
                       key={style.id}
-                      onClick={() => setJapaneseStyle(style.id)}
-                      className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-all ${
-                        japaneseStyle === style.id
+                      className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors duration-150 ${japaneseStyle === style.id
                           ? 'border-amber-400 bg-amber-950/60 shadow-md ring-1 ring-amber-400/40'
                           : 'border-amber-900/40 bg-black/20 hover:border-amber-700/60'
-                      }`}
+                        }`}
                     >
                       <input
                         type="radio"
@@ -365,12 +379,13 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
             </div>
 
             {/* LIVE FUSION BADGE PREVIEW */}
-            <div className="p-3 rounded-xl bg-amber-950/40 border border-amber-600/40 flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-amber-950/40 border border-amber-600/40 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-amber-400" />
                 <span className="text-xs text-amber-300">Active Blend:</span>
                 <span className="text-xs font-serif font-bold text-amber-100">
-                  {indianStyles.find(s => s.id === indianStyle)?.name} × {japaneseStyles.find(s => s.id === japaneseStyle)?.name}
+                  {indianStyles.find((s) => s.id === indianStyle)?.name} ×{' '}
+                  {japaneseStyles.find((s) => s.id === japaneseStyle)?.name}
                 </span>
               </div>
               <span className="text-[11px] text-amber-400/80 font-mono">1024×768 Kamishibai Ratio</span>
@@ -386,7 +401,7 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
               <button
                 type="button"
                 onClick={loadSampleStory}
-                className="text-[11px] text-amber-400 hover:text-amber-200 underline flex items-center gap-1"
+                className="text-[11px] text-amber-400 hover:text-amber-200 underline flex items-center gap-1 transition-colors"
               >
                 <RefreshCw className="w-3 h-3" />
                 Load Sample Story (The Loyal Mongoose)
@@ -398,7 +413,7 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
               onChange={(e) => setStoryText(e.target.value)}
               placeholder="Paste raw narrative of the Indian story here..."
               required
-              className="w-full p-3.5 bg-black/40 border border-amber-900/60 rounded-xl text-xs md:text-sm text-amber-100 placeholder-amber-700/80 focus:outline-none focus:border-amber-400 leading-relaxed font-serif"
+              className="w-full p-3.5 bg-black/40 border border-amber-900/60 rounded-xl text-xs md:text-sm text-amber-100 placeholder-amber-700/80 focus:outline-none focus:border-amber-400 leading-relaxed font-serif transition-colors"
             />
           </div>
 
@@ -407,7 +422,7 @@ export default function StoryForm({ onStoryGenerated, onSelectPreset }) {
             <button
               type="submit"
               disabled={isGenerating || !storyText.trim()}
-              className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white font-bold text-sm tracking-wider uppercase transition-all shadow-xl shadow-amber-950/80 disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2.5 border border-amber-400/50"
+              className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white font-bold text-sm tracking-wider uppercase transition-colors shadow-xl shadow-amber-950/80 disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2.5 border border-amber-400/50"
             >
               {isGenerating ? (
                 <>

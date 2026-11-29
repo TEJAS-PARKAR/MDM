@@ -16,11 +16,21 @@ class Settings(BaseSettings):
     PANELS_DIR: Path = BASE_DIR / "static" / "panels"
     AUDIO_DIR: Path = BASE_DIR / "static" / "audio"
     PRESETS_DIR: Path = BASE_DIR / "static" / "presets"
+    FEEDBACK_DIR: Path = BASE_DIR / "static" / "feedback"
     
     # Frontend public path sync (for instant static Next.js serving)
     FRONTEND_PUBLIC_DIR: Path = BASE_DIR.parent / "frontend" / "public"
     FRONTEND_PANELS_DIR: Path = BASE_DIR.parent / "frontend" / "public" / "panels"
     FRONTEND_AUDIO_DIR: Path = BASE_DIR.parent / "frontend" / "public" / "audio"
+
+    # Feedback & Email Delivery Settings
+    FEEDBACK_RECIPIENT_EMAIL: str = "tejas.parkar23@pccoepune.org"
+    SMTP_HOST: str = ""
+    SMTP_PORT: int = 587
+    SMTP_USER: str = ""
+    SMTP_PASSWORD: str = ""
+    SMTP_FROM_EMAIL: str = ""
+    SMTP_USE_TLS: bool = True
 
     # API Keys (optional; system falls back to high-grade local neural & procedural generators)
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
@@ -100,7 +110,7 @@ class Settings(BaseSettings):
     }
 
     class Config:
-        env_file = ".env"
+        env_file = str(BASE_DIR / ".env")
         extra = "allow"
 
 settings = Settings()
@@ -111,6 +121,7 @@ for directory in [
     settings.PANELS_DIR,
     settings.AUDIO_DIR,
     settings.PRESETS_DIR,
+    settings.FEEDBACK_DIR,
     settings.FRONTEND_PANELS_DIR,
     settings.FRONTEND_AUDIO_DIR
 ]:

@@ -1,13 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { 
-  ArrowLeft, BookOpen, Layers, Sparkles, RefreshCw, 
-  ChevronDown, HelpCircle, Volume2, Info, Eye
+import {
+  ArrowLeft,
+  BookOpen,
+  Sparkles,
+  ChevronDown,
+  MessageSquareHeart
 } from 'lucide-react';
 import DigitalButai from '../components/DigitalButai';
 import NarratorPanel from '../components/NarratorPanel';
+import { openFeedbackModal } from '../components/FeedbackWidget';
 
 export default function StagePage() {
   const router = useRouter();
@@ -21,16 +25,23 @@ export default function StagePage() {
   const [error, setError] = useState(null);
   const [storyList, setStoryList] = useState([]);
 
+  const butaiRef = useRef(null);
+  const narratorContainerRef = useRef(null);
+
   // Load available presets list
   useEffect(() => {
     fetch('/api/narrative/presets')
       .then((res) => res.json())
-      .then((data) => setStoryList(data))
-      .catch((err) => console.error("Error loading presets list:", err));
+      .then((data) => {
+        if (Array.isArray(data)) setStoryList(data);
+      })
+      .catch((err) => console.error('Error loading presets list:', err));
   }, []);
 
-  // Load selected story
+  // Load selected story once router query is ready
   useEffect(() => {
+    if (!router.isReady) return;
+
     const activeId = story_id || 'monkey-and-crocodile';
     setIsLoading(true);
     setError(null);
@@ -46,11 +57,10 @@ export default function StagePage() {
           return;
         }
       } catch (e) {
-        console.warn("Could not load custom story from session:", e);
+        console.warn('Could not load custom story from session:', e);
       }
     }
 
-    // Fetch preset from backend
     fetch(`/api/narrative/presets/${activeId}`)
       .then((res) => {
         if (!res.ok) throw new Error(`Could not load story '${activeId}'`);
@@ -61,19 +71,29 @@ export default function StagePage() {
         setIsLoading(false);
       })
       .catch((err) => {
-        console.error("Fetch story error:", err);
+        console.error('Fetch story error:', err);
         setError(err.message);
         setIsLoading(false);
       });
-  }, [story_id, custom]);
+  }, [router.isReady, story_id, custom]);
 
-  // Keyboard shortcut listener
+  // Complete Keyboard Shortcut Listener (Space, Left/Right Arrows, U/N)
   useEffect(() => {
     const handleKeyDown = (e) => {
-      // Don't trigger if user is in an input or textarea
-      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (document.body.dataset.modalOpen === 'true') return;
+      const activeTag = document.activeElement?.tagName;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) return;
 
-      if (e.key === 'u' || e.key === 'U' || e.key === 'n' || e.key === 'N') {
+      if (e.code === 'Space' || e.key === ' ') {
+        e.preventDefault();
+        butaiRef.current?.togglePlayPause();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        butaiRef.current?.advancePanel();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        butaiRef.current?.previousPanel();
+      } else if (e.key === 'u' || e.key === 'U' || e.key === 'n' || e.key === 'N') {
         setIsNarratorOpen((prev) => !prev);
       }
     };
@@ -81,6 +101,19 @@ export default function StagePage() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  // Smoothly scroll Behind-the-Butai drawer into view when opened
+  useEffect(() => {
+    if (isNarratorOpen && narratorContainerRef.current) {
+      const timer = setTimeout(() => {
+        narratorContainerRef.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest'
+        });
+      }, 60);
+      return () => clearTimeout(timer);
+    }
+  }, [isNarratorOpen]);
 
   const handleSwitchStory = (newId) => {
     router.push({
@@ -98,46 +131,46 @@ export default function StagePage() {
       </Head>
 
       {/* STAGE HEADER BAR */}
-      <header className="w-full border-b border-amber-900/40 bg-[#120906]/90 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+      <header className="w-full border-b border-amber-900/40 bg-[#120906]/95 backdrop-blur-sm sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-3 min-w-0">
             <Link
               href="/"
-              className="p-2 rounded-lg bg-black/40 hover:bg-black/60 border border-amber-900/50 text-amber-300 hover:text-white transition-colors"
+              className="p-2 rounded-lg bg-black/40 hover:bg-black/60 border border-amber-900/50 text-amber-300 hover:text-white transition-colors flex-shrink-0"
               title="Back to Story Studio"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
 
-            <div className="w-9 h-9 rounded-xl brass-bracket flex items-center justify-center text-amber-950 font-bold text-lg shadow border border-amber-800">
+            <div className="w-9 h-9 rounded-xl brass-bracket flex items-center justify-center text-amber-950 font-bold text-lg shadow border border-amber-800 flex-shrink-0">
               舞台
             </div>
 
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="font-serif font-bold text-sm sm:text-base text-amber-100 line-clamp-1">
+                <h1 className="font-serif font-bold text-sm sm:text-base text-amber-100 truncate">
                   {story ? story.title : 'Loading Kamishibai...'}
                 </h1>
                 {story?.source_tradition && (
-                  <span className="hidden md:inline-block text-[10px] font-sans px-2 py-0.5 rounded bg-amber-950/80 border border-amber-800/60 text-amber-300">
+                  <span className="hidden md:inline-block text-[10px] font-sans px-2 py-0.5 rounded bg-amber-950/80 border border-amber-800/60 text-amber-300 whitespace-nowrap">
                     {story.source_tradition}
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-amber-400/70 font-serif line-clamp-1">
+              <p className="text-[11px] text-amber-400/75 font-serif truncate">
                 {story?.title_translations?.[currentLanguage] || story?.title_translations?.hi || ''}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
             {/* Story Switcher Dropdown */}
             {storyList.length > 0 && (
               <div className="relative">
                 <select
                   value={story?.story_id || ''}
                   onChange={(e) => handleSwitchStory(e.target.value)}
-                  className="px-3 py-1.5 bg-[#1e100a] border border-amber-900/60 rounded-lg text-xs font-medium text-amber-200 focus:outline-none focus:border-amber-400 cursor-pointer pr-7 appearance-none"
+                  className="px-3 py-1.5 bg-[#1e100a] border border-amber-900/60 rounded-lg text-xs font-medium text-amber-200 focus:outline-none focus:border-amber-400 cursor-pointer pr-7 appearance-none max-w-[140px] sm:max-w-none truncate transition-colors"
                 >
                   {storyList.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -151,8 +184,9 @@ export default function StagePage() {
 
             {/* Behind the Butai Toggle Button */}
             <button
-              onClick={() => setIsNarratorOpen(!isNarratorOpen)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
+              type="button"
+              onClick={() => setIsNarratorOpen((prev) => !prev)}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                 isNarratorOpen
                   ? 'bg-amber-600 text-white border-amber-400 shadow-md'
                   : 'bg-black/40 border-amber-900/50 text-amber-300 hover:bg-amber-950/50 hover:text-white'
@@ -162,12 +196,23 @@ export default function StagePage() {
               <BookOpen className="w-4 h-4" />
               <span className="hidden sm:inline">Behind the Butai (裏舞台)</span>
             </button>
+
+            {/* Quick Feedback Button */}
+            <button
+              type="button"
+              onClick={openFeedbackModal}
+              className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border bg-black/40 border-amber-900/50 text-amber-300 hover:bg-amber-950/50 hover:text-white transition-colors"
+              title="Send Feedback"
+            >
+              <MessageSquareHeart className="w-3.5 h-3.5 text-amber-400" />
+              <span>Feedback</span>
+            </button>
           </div>
         </div>
       </header>
 
       {/* MAIN STAGE PLAYSPACE */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 flex flex-col justify-center">
+      <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 flex flex-col justify-center">
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-24 space-y-4">
             <div className="w-12 h-12 rounded-full border-4 border-amber-600 border-t-transparent animate-spin" />
@@ -177,33 +222,33 @@ export default function StagePage() {
           <div className="max-w-md mx-auto text-center py-16 p-6 rounded-2xl bg-[#1c0f0a] border border-red-900/60 space-y-4">
             <p className="text-red-300 text-sm">{error}</p>
             <button
+              type="button"
               onClick={() => handleSwitchStory('monkey-and-crocodile')}
-              className="px-4 py-2 rounded-lg bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold"
+              className="px-4 py-2 rounded-lg bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold transition-colors"
             >
               Load Flagship Tale
             </button>
           </div>
         ) : (
           <div className="space-y-6">
-            
             {/* DIGITAL BUTAI STAGE COMPONENT */}
             <DigitalButai
+              ref={butaiRef}
               story={story}
               currentPanelIndex={currentPanelIndex}
               onPanelChange={setCurrentPanelIndex}
               currentLanguage={currentLanguage}
               onLanguageChange={setCurrentLanguage}
-              onToggleNarratorView={() => setIsNarratorOpen(!isNarratorOpen)}
+              onToggleNarratorView={() => setIsNarratorOpen((prev) => !prev)}
               isNarratorOpen={isNarratorOpen}
             />
 
             {/* FUSION STYLE & MORAL BANNER */}
             <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Art Fusion Info */}
               <div className="p-4 rounded-xl bg-[#150c07] border border-amber-900/40 flex items-start gap-3">
                 <Sparkles className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xs font-bold text-amber-200 uppercase tracking-wider">
                       Fusion Art Matrix:
                     </span>
@@ -211,13 +256,12 @@ export default function StagePage() {
                       {story?.indian_style} × {story?.japanese_style}
                     </span>
                   </div>
-                  <p className="text-xs text-amber-300/70 font-serif leading-relaxed">
+                  <p className="text-xs text-amber-300/75 font-serif leading-relaxed">
                     {story?.fusion_style_summary}
                   </p>
                 </div>
               </div>
 
-              {/* Story Moral / Philosophy */}
               <div className="p-4 rounded-xl bg-[#150c07] border border-amber-900/40 flex items-start gap-3">
                 <BookOpen className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
                 <div className="space-y-1">
@@ -225,7 +269,7 @@ export default function StagePage() {
                     Core Folkloric Moral (教訓):
                   </span>
                   <p className="text-xs text-amber-200/90 font-serif italic leading-relaxed">
-                    "{story?.moral?.[currentLanguage] || story?.moral?.en || ''}"
+                    &ldquo;{story?.moral?.[currentLanguage] || story?.moral?.en || ''}&rdquo;
                   </p>
                 </div>
               </div>
@@ -233,7 +277,7 @@ export default function StagePage() {
 
             {/* NARRATOR PANEL (BEHIND THE BUTAI - URA-BUTAI) */}
             {isNarratorOpen && (
-              <div className="max-w-5xl mx-auto pt-2 animate-in fade-in slide-in-from-bottom-4 duration-300">
+              <div ref={narratorContainerRef} className="max-w-5xl mx-auto pt-2 animate-panel-reveal">
                 <NarratorPanel
                   story={story}
                   currentPanelIndex={currentPanelIndex}
@@ -242,14 +286,23 @@ export default function StagePage() {
                 />
               </div>
             )}
-
           </div>
         )}
       </main>
 
       {/* FOOTER */}
-      <footer className="w-full border-t border-amber-900/30 bg-[#0e0705] py-4 text-center text-[11px] text-amber-500/60">
-        <p>Press [Space] for Narration • [← / →] for Cards • [U] for Behind the Butai • AI Kamishibai 2026</p>
+      <footer className="w-full border-t border-amber-900/30 bg-[#0e0705] py-4 px-4 text-center text-[11px] text-amber-500/70">
+        <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+          <span>Press [Space] for Narration • [← / →] for Cards • [U] for Behind the Butai • AI Kamishibai 2026</span>
+          <span>•</span>
+          <button
+            type="button"
+            onClick={openFeedbackModal}
+            className="text-amber-400 hover:text-amber-200 underline underline-offset-2 transition-colors"
+          >
+            Give Feedback
+          </button>
+        </p>
       </footer>
     </div>
   );

@@ -6,6 +6,7 @@ from app.core.config import settings
 from app.api.routes_narrative import router as narrative_router
 from app.api.routes_image import router as image_router
 from app.api.routes_audio import router as audio_router
+from app.api.routes_feedback import router as feedback_router
 from app.pipeline.narrative_segmenter import narrative_segmenter
 from app.pipeline.image_generator import image_generator
 from app.pipeline.tts_generator import tts_generator
@@ -34,6 +35,7 @@ app.mount("/audio", StaticFiles(directory=str(settings.AUDIO_DIR)), name="audio"
 app.include_router(narrative_router, prefix=settings.API_PREFIX)
 app.include_router(image_router, prefix=settings.API_PREFIX)
 app.include_router(audio_router, prefix=settings.API_PREFIX)
+app.include_router(feedback_router, prefix=settings.API_PREFIX)
 
 @app.on_event("startup")
 async def startup_event():

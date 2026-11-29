@@ -95,6 +95,17 @@ ai-kamishibai/
 
 ---
 
+### One-Command Launch (Windows)
+
+Start both the FastAPI backend (`http://localhost:8000`) and Next.js frontend (`http://localhost:3000`) together:
+
+```powershell
+.\start.ps1
+```
+Or from Command Prompt / Explorer: `start.bat` (press `Ctrl+C` to stop both servers cleanly).
+
+---
+
 ### Step 1: Start the Backend (FastAPI)
 
 ```bash

@@ -13,6 +13,10 @@
   --color-paper: #fcf8ee;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: #0b0604;
   background-image: 
@@ -23,6 +27,8 @@ body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Custom Serif Typography */
@@ -35,9 +41,9 @@ body {
   border: 14px solid #23120b;
   border-image: linear-gradient(135deg, #3d2013 0%, #1c0e08 50%, #3d2013 100%) 1;
   box-shadow: 
-    0 30px 60px -15px rgba(0, 0, 0, 0.9),
-    0 0 120px rgba(0, 0, 0, 0.8) inset,
-    0 0 20px rgba(212, 175, 55, 0.15);
+    0 24px 48px -12px rgba(0, 0, 0, 0.85),
+    0 0 80px rgba(0, 0, 0, 0.7) inset,
+    0 0 18px rgba(212, 175, 55, 0.14);
 }
 
 .butai-wood-grain {
@@ -59,74 +65,172 @@ body {
     0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
-/* Traditional Washi Paper Texture */
+/* Traditional Dark Washi Texture */
 .washi-paper {
   background-color: #17100a;
   background-image: 
     radial-gradient(rgba(240, 220, 190, 0.04) 1px, transparent 0),
     linear-gradient(to bottom, #1d120a, #130a06);
+  background-size: 18px 18px, 100% 100%;
 }
 
-/* Kamishibai Card Slide Animations */
+/* GPU-Composited Kamishibai Card Animations */
 .kamishibai-card {
-  transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 .card-current {
-  transform: translateX(0);
-}
-
-.card-slide-out-right {
-  transform: translateX(110%);
-  box-shadow: -20px 0 35px rgba(0, 0, 0, 0.8);
+  transform: translate3d(0, 0, 0);
 }
 
 .card-nukikata-half {
-  transform: translateX(45%);
-  box-shadow: -15px 0 25px rgba(0, 0, 0, 0.7);
+  transform: translate3d(44%, 0, 0);
+  box-shadow: -15px 0 28px rgba(0, 0, 0, 0.75);
 }
 
 .card-next-underneath {
-  transform: scale(0.99);
+  transform: scale3d(0.988, 0.988, 1);
   filter: brightness(0.92);
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), filter 0.52s ease;
+}
+
+.card-next-settled {
+  transform: scale3d(1, 1, 1);
+  filter: brightness(1);
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), filter 0.52s ease;
+}
+
+@keyframes slideCardOutRight {
+  0% {
+    transform: translate3d(0, 0, 0);
+    box-shadow: -8px 0 20px rgba(0, 0, 0, 0.5);
+  }
+  100% {
+    transform: translate3d(106%, 0, 0);
+    box-shadow: -24px 0 40px rgba(0, 0, 0, 0.85);
+  }
+}
+
+@keyframes slideCardInFromRight {
+  0% {
+    transform: translate3d(106%, 0, 0);
+    box-shadow: -24px 0 40px rgba(0, 0, 0, 0.85);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.animate-card-slide-out {
+  animation: slideCardOutRight 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.animate-card-slide-in {
+  animation: slideCardInFromRight 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 /* Stage Folding Doors (Tobira) */
 .stage-doors-overlay {
   perspective: 1200px;
-  transition: opacity 0.6s ease;
+  transition: opacity 0.55s ease;
   z-index: 30;
 }
 
 .stage-door-left {
   transform-origin: left center;
-  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+  will-change: transform, opacity;
 }
 
 .stage-door-right {
   transform-origin: right center;
-  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+  will-change: transform, opacity;
 }
 
 .doors-open .stage-door-left {
   transform: rotateY(-110deg);
-  opacity: 0.15;
+  opacity: 0.12;
 }
 
 .doors-open .stage-door-right {
   transform: rotateY(110deg);
-  opacity: 0.15;
+  opacity: 0.12;
 }
 
-.doors-closed .stage-door-left {
-  transform: rotateY(0deg);
-  opacity: 1;
-}
-
+.doors-closed .stage-door-left,
 .doors-closed .stage-door-right {
   transform: rotateY(0deg);
   opacity: 1;
+}
+
+/* Smooth Modal & Panel Entrance Animations */
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdropIn 0.2s ease-out forwards;
+}
+
+.animate-modal-panel {
+  animation: modalPanelIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-panel-reveal {
+  animation: panelReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .kamishibai-card,
+  .stage-door-left,
+  .stage-door-right,
+  .animate-card-slide-out,
+  .animate-card-slide-in,
+  .animate-modal-backdrop,
+  .animate-modal-panel,
+  .animate-panel-reveal {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Custom Scrollbars */
